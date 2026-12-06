@@ -24,7 +24,7 @@
 --ok:#35e0a1;--warn:#ffc857;--bad:#ff5d7a;--gold:#ffd166}
 :root[data-theme=light]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 65%),
  radial-gradient(800px 600px at -10% 20%,rgba(43,20,190,.45),transparent 70%),
@@ -33,12 +33,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 p,.mut{color:var(--mut)}b{color:var(--ink)}
 h1{font-size:clamp(2.3rem,10vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 h2{font-size:1.15rem;font-weight:800;margin-bottom:8px;text-wrap:balance}
-h3{font-size:1rem;font-weight:700}
+h3{font-size:1.062rem;font-weight:700}
 a{color:var(--acc);text-decoration:none}
 header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:5;background:rgba(4,5,11,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header img{width:38px;height:38px;border-radius:12px;object-fit:cover;background:#111}
-header .nm{font-weight:800;line-height:1.15}header .nm small{display:block;font-size:.72rem;font-weight:600;color:var(--mut)}
-.pill{margin-left:auto;font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:none;font-family:inherit;cursor:pointer}
+header .nm{font-weight:800;line-height:1.15}header .nm small{display:block;font-size:1rem;font-weight:600;color:var(--mut)}
+.pill{margin-left:auto;font-size:1rem;font-weight:800;padding:5px 11px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:none;font-family:inherit;cursor:pointer}
 .pill.pro{background:linear-gradient(90deg,#2a10d8,#7b3bff);color:#fff;border-color:#7b3bff}
 main{max-width:780px;margin:0 auto;padding:16px}
 section+section,.mt{margin-top:14px}
@@ -47,77 +47,77 @@ section+section,.mt{margin-top:14px}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%)}
 .hero h1{color:var(--acc);text-shadow:0 0 26px color-mix(in srgb,var(--acc) 50%,transparent);margin:2px 0 4px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
-.kpi .v{font-size:1.55rem;font-weight:800;white-space:nowrap}.kpi .l{font-size:.82rem;color:var(--mut)}.kpi .s{font-size:.76rem;color:var(--mut);margin-top:2px}
+.kpi .v{font-size:1.55rem;font-weight:800;white-space:nowrap}.kpi .l{font-size:1rem;color:var(--mut)}.kpi .s{font-size:1rem;color:var(--mut);margin-top:2px}
 .bar{display:flex;height:20px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
 .bar i{display:block;height:100%}
-.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:1rem}
 .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{margin-left:auto}
 .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;padding:10px 16px;border-radius:99px;background:var(--acc);color:#02141a;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,filter .12s}
 .btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
 .btn.g{background:rgba(255,255,255,.03);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 60%,transparent)}
-.btn.s{min-height:38px;padding:7px 12px;font-size:.84rem}
+.btn.s{min-height:38px;padding:7px 12px;font-size:1rem}
 .btn.i{background:linear-gradient(90deg,#2a10d8,#7b3bff);color:#fff}
 .btn.wa{background:#25d366;color:#04210f}
 .btn.d{background:none;border:1px solid var(--bad);color:var(--bad)}
 .btn.w{width:100%}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tag{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--c,var(--line));color:var(--c,var(--mut));white-space:nowrap}
+.tag{font-size:1rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--c,var(--line));color:var(--c,var(--mut));white-space:nowrap}
 .item{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0;padding-top:0}
 .item .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.item .top h3{margin-right:auto}
 .item.focus{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
 .click{cursor:pointer}
-.msg{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.92rem;color:#d6ecf2;white-space:pre-wrap}
-input,select,textarea{font:inherit;font-size:16px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.msg{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:1rem;color:#d6ecf2;white-space:pre-wrap}
+input,select,textarea{font:inherit;font-size:17px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:90px;resize:vertical}
 input[type=range]{padding:0;accent-color:var(--acc)}input[type=color]{padding:4px;height:44px}
-label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
+label{display:block;font-size:1rem;color:var(--mut);margin-bottom:4px}
 .form{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .seg{display:flex;gap:4px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:99px;padding:4px;overflow-x:auto}
-.seg button{flex:1 0 auto;appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:.84rem;padding:8px 12px;border-radius:99px;cursor:pointer;white-space:nowrap;min-height:38px}
+.seg button{flex:1 0 auto;appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:1rem;padding:8px 12px;border-radius:99px;cursor:pointer;white-space:nowrap;min-height:38px}
 .seg button.on{background:var(--acc);color:#02141a}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:2px;background:rgba(4,5,11,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
-nav button{flex:1;max-width:140px;appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-size:.72rem;font-weight:700;padding:7px 2px;border-radius:14px;min-height:54px;cursor:pointer;position:relative}
+nav button{flex:1;max-width:140px;appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-size:clamp(13px,3.7vw,15px);font-weight:700;padding:7px 0;border-radius:14px;min-height:54px;min-width:0;cursor:pointer;position:relative}
 nav button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
 nav button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
-nav .dot{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:.62rem;border-radius:99px;padding:0 5px;line-height:16px}
+nav .dot{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:.8rem;border-radius:99px;padding:0 5px;line-height:16px}
 .stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}
-.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.15);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.72rem;color:var(--mut)}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.15);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1rem;color:var(--mut)}
 .stamps i.on{border:2px solid var(--acc);background:radial-gradient(circle,color-mix(in srgb,var(--acc) 40%,transparent),transparent);color:#fff}
 .stamps i.gift{border-color:var(--gold);background:radial-gradient(circle,rgba(255,209,102,.4),transparent)}
 .cardimg{width:100%;border-radius:16px;margin-top:10px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .ach{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.ach div{border:1px solid var(--line);border-radius:14px;padding:10px;font-size:.8rem;color:var(--mut);opacity:.45}
+.ach div{border:1px solid var(--line);border-radius:14px;padding:10px;font-size:1rem;color:var(--mut);opacity:.45}
 .ach div.on{opacity:1;border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:rgba(255,209,102,.07);color:var(--ink)}
-.ach b{display:block;font-size:.88rem}
+.ach b{display:block;font-size:1rem}
 .big{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;color:var(--acc);white-space:nowrap}
 .plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .plans .card.sel{border-color:var(--acc)}
 .plans .pr{font-size:1.7rem;font-weight:800;white-space:nowrap}
-.plans ul{padding-left:18px;color:var(--mut);font-size:.86rem;margin:6px 0 10px}
+.plans ul{padding-left:18px;color:var(--mut);font-size:1rem;margin:6px 0 10px}
 .menu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;appearance:none;border:0;background:none;color:var(--ink);font:inherit;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
-.menu:first-of-type{border-top:0}.menu small{display:block;color:var(--mut);font-size:.8rem}
+.menu:first-of-type{border-top:0}.menu small{display:block;color:var(--mut);font-size:1rem}
 .menu .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);flex:none}
 .menu .ic svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
 .sheet.on{display:flex}
 .sheet>div{width:100%;max-width:780px;max-height:88vh;overflow:auto;background:#0b0f1d;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-.tl{font-size:.88rem;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px}
+.tl{font-size:1rem;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px}
 .tl .m{text-align:right;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--acc);color:#02141a;font-weight:800;padding:10px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:25}
-.note{font-size:.78rem;color:var(--mut);margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
-footer{text-align:center;font-size:.74rem;color:var(--mut);margin:22px 0 6px}
+.note{font-size:1rem;color:var(--mut);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:1rem}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+footer{text-align:center;font-size:1rem;color:var(--mut);margin:22px 0 6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>/* Enlaces de descarga de la versión gratis de cada app. Proyectos de Cloudflare Pages de Neuroactiva Labs. */window.NX_DESCARGA={"resenas": "https://neuroresenas.pages.dev/", "pedidos": "https://neuropedidos.pages.dev/", "cotizaciones": "https://neurocotizaciones.pages.dev/", "citador": "https://neurocitador.pages.dev/", "recompras": "https://neurorecompras.pages.dev/", "crm": "https://neurocrm.pages.dev/", "sixsaas": "https://sixsaas-neuroactiva.pages.dev/"};</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/logo.webp"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#05070a"></head>
 <body>
 <!-- resumen-app: contenido visible sin JavaScript (revisores, buscadores, vistas previas). La app lo oculta al cargar. -->
-<section id="resumen-app" aria-label="Qué hace Neuro Recompras" style="max-width:760px;margin:0 auto;padding:24px 18px;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1>Neuro Recompras</h1><p>Haz que tus clientes vuelvan a comprarte: te dice a quién escribir hoy y con qué mensaje. La usa tu negocio; tus clientes no instalan nada.</p><h2>Qué puedes hacer</h2><ul><li><b>Panel</b>: dinero recuperado, tasa de recompra, clientes activos, valor de vida, valor en riesgo y segmentos (VIP, fiel, nuevo, en riesgo, dormido, perdido).</li><li><b>Hoy</b>: clientes que ya deberían haber vuelto según su ciclo de compra, con el mensaje de WhatsApp listo.</li><li><b>Clientes</b>: carga a mano o desde CSV / lista de ventas, con su WhatsApp y última compra.</li><li><b>Fidelidad</b>: sellos, niveles, puntos y referidos.</li><li><b>Más</b>: respaldo, mensajes y ajustes.</li></ul><h2>Cómo funciona</h2><ol><li><b>Quién la usa:</b> tú, el negocio. Neuro Recompras no es para que tú compres de nuevo: es para que <b>tus clientes</b> vuelvan a comprarte cuando ya se olvidaron de ti.</li><li>Cargas tus clientes: a mano, desde un CSV o tu lista de ventas, con su WhatsApp y su última compra. Cada cliente que te compra por WhatsApp lo agregas en segundos.</li><li>La app aprende cada cuánto te compra cada uno. Si alguien solía venir cada 15 días y ya van 30, aparece en <b>Hoy</b> como "en riesgo".</li><li>Tocas el cliente y se abre WhatsApp con el mensaje listo (oferta, recordatorio o saludo). Lo envías tú, como una conversación normal.</li><li>Cuando vuelve y compra, lo registras y el panel te muestra cuánto dinero recuperaste.</li></ol><h2>Planes</h2><ul><li>Versión gratis: todas las funciones por 7 días de uso, sin tarjeta.</li><li>Esencial: $9.99 (pago único)</li><li>Pro: $14.99 (pago único)</li></ul><h2>Privacidad</h2><p>Tus datos se guardan solo en este dispositivo (no hay cuenta ni servidor). Puedes hacer respaldo en archivo.</p><p>App web instalable (PWA) de Neuroactiva Labs. Para usarla, ábrela en un navegador con JavaScript activado: <a href="https://neurorecompras.pages.dev/">https://neurorecompras.pages.dev/</a></p><p>Ayuda y compras: <a href="https://wa.me/50764387978">WhatsApp Business +507 6438-7978</a></p></section>
+<section id="resumen-app" aria-label="Qué hace Neuro Recompras" style="max-width:760px;margin:0 auto;padding:24px 18px;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1>Neuro Recompras</h1><p>Haz que tus clientes vuelvan a comprarte: te dice a quién escribir hoy y con qué mensaje. La usa tu negocio; tus clientes no instalan nada.</p><h2>Qué puedes hacer</h2><ul><li><b>Panel</b>: dinero recuperado, tasa de recompra, clientes activos, valor de vida, valor en riesgo y segmentos (VIP, fiel, nuevo, en riesgo, dormido, perdido).</li><li><b>Hoy</b>: clientes que ya deberían haber vuelto según su ciclo de compra, con el mensaje de WhatsApp listo.</li><li><b>Clientes</b>: carga a mano o desde CSV / lista de ventas, con su WhatsApp y última compra.</li><li><b>Fidelidad</b>: sellos, niveles, puntos y referidos.</li><li><b>Más</b>: respaldo, mensajes y ajustes.</li></ul><h2>Cómo funciona</h2><ol><li><b>Quién la usa:</b> tú, el negocio. Neuro Recompras no es para que tú compres de nuevo: es para que <b>tus clientes</b> vuelvan a comprarte cuando ya se olvidaron de ti.</li><li>Cargas tus clientes: a mano, desde un CSV o tu lista de ventas, con su WhatsApp y su última compra. Cada cliente que te compra por WhatsApp lo agregas en segundos.</li><li>La app aprende cada cuánto te compra cada uno. Si alguien solía venir cada 15 días y ya van 30, aparece en <b>Hoy</b> como "en riesgo".</li><li>Tocas el cliente y se abre WhatsApp con el mensaje listo (oferta, recordatorio o saludo). Lo envías tú, como una conversación normal.</li><li>Cuando vuelve y compra, lo registras y el panel te muestra cuánto dinero recuperaste.</li></ol><h2>Planes</h2><ul><li>Versión gratis: todas las funciones por 7 días de uso, sin tarjeta.</li><li>Esencial: $9.99 (pago único)</li><li>Pro: $14.99 (pago único)</li></ul><h2>Privacidad</h2><p>Tus datos se guardan solo en este dispositivo (no hay cuenta ni servidor). Puedes hacer respaldo en archivo.</p><p>App web instalable (PWA) de Neuroactiva Labs. Para usarla, ábrela en un navegador con JavaScript activado: <a href="https://neurorecompras.pages.dev/">https://neurorecompras.pages.dev/</a></p><p>Ayuda y compras: <a href="https://wa.me/50764387978">WhatsApp Business +507 6438-7978</a></p></section>
 
 <header><img id="hlogo" alt=""><div class="nm"><span id="hname"></span><small>Neuro Recompras</small></div><button class="pill" id="planPill" data-go="planes"></button></header>
 <main id="app"></main>
@@ -586,29 +586,29 @@ const me=APPS.find(a=>a.id===C.app)||APPS[0];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>`https://wa.me/${NXPAY.WA}?text=${encodeURIComponent(t)}`;
 
-const css=`.nx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px 8px;background:linear-gradient(90deg,rgba(0,229,255,.10),rgba(120,90,255,.10));border-bottom:1px solid rgba(0,229,255,.18);font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:#cfe9f1;position:relative;z-index:40}
+const css=`.nx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px 8px;background:linear-gradient(90deg,rgba(0,229,255,.10),rgba(120,90,255,.10));border-bottom:1px solid rgba(0,229,255,.18);font:600 15px/1.3 Inter,system-ui,sans-serif;color:#cfe9f1;position:relative;z-index:7}
 .nx-bar button{all:unset;cursor:pointer;padding:4px 9px;border-radius:99px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;min-height:20px}
 .nx-bar button:hover,.nx-bar button:focus-visible{background:rgba(0,229,255,.16);outline:none}
 .nx-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(2,4,8,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
-.nx-box{width:min(720px,100%);background:#0a1118;border:1px solid rgba(0,229,255,.22);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,229,255,.08);color:#eaf4f8;font:15px/1.55 Inter,system-ui,sans-serif;padding:20px;position:relative}
-.nx-box h2{margin:0 0 6px;font-size:21px;padding-right:38px}.nx-box h3{margin:16px 0 6px;font-size:16px}.nx-box p{margin:6px 0}
+.nx-box{width:min(720px,100%);background:#0a1118;border:1px solid rgba(0,229,255,.22);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,229,255,.08);color:#eaf4f8;font:16px/1.55 Inter,system-ui,sans-serif;padding:20px;position:relative}
+.nx-box h2{margin:0 0 6px;font-size:21px;padding-right:38px}.nx-box h3{margin:16px 0 6px;font-size:17px}.nx-box p{margin:6px 0}
 .nx-x{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:22px;line-height:1;padding:6px 10px;border-radius:10px;color:#8ea3b3}.nx-x:hover{background:rgba(255,255,255,.06);color:#fff}
-.nx-mut{color:#8ea3b3;font-size:13.5px}
+.nx-mut{color:#8ea3b3;font-size:16px}
 .nx-steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
 .nx-steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid rgba(255,255,255,.06)}
-.nx-steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,229,255,.14);color:#00e5ff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.nx-steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,229,255,.14);color:#00e5ff;font-weight:800;display:grid;place-items:center;font-size:16px}
 .nx-ok{background:rgba(61,220,132,.10);border:1px solid rgba(61,220,132,.3);border-radius:12px;padding:10px 12px;margin:10px 0}
 .nx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
 .nx-card{border:1px solid rgba(0,229,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px}
 .nx-card img{width:48px;height:48px;border-radius:50%}
-.nx-card b{font-size:15px}.nx-card .nx-mut{flex:1}
+.nx-card b{font-size:16px}.nx-card .nx-mut{flex:1}
 .nx-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.nx-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;font-weight:700;font-size:14px;min-height:40px;text-align:center}
+.nx-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;font-weight:700;font-size:16px;min-height:40px;text-align:center}
 .nx-btn:hover,.nx-btn:focus-visible{background:rgba(0,229,255,.12)}
 .nx-pri{background:#00e5ff;color:#00161a;border-color:#00e5ff}.nx-pri:hover{background:#5cf0ff}
 .nx-wa{background:#25d366;color:#04210f;border-color:#25d366}
-.nx-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(0,229,255,.12);color:#7fefff}
-.nx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1b24;border:1px solid rgba(0,229,255,.3);color:#eaf6fa;padding:10px 16px;border-radius:12px;z-index:2147483001;font:600 14px Inter,system-ui,sans-serif}
+.nx-tag{display:inline-block;font-size:16px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(0,229,255,.12);color:#7fefff}
+.nx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1b24;border:1px solid rgba(0,229,255,.3);color:#eaf6fa;padding:10px 16px;border-radius:12px;z-index:2147483001;font:600 16px Inter,system-ui,sans-serif}
 @media print{.nx-bar,.nx-ov{display:none!important}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -690,7 +690,7 @@ async function activar(raw,silent){const r=await verify(raw);if(!r){if(!silent)t
  ls.set(LK,r.key);licensed=true;close();unlockUI();toast('¡Listo! '+me.n+' activada para siempre en este dispositivo.');return true}
 function unlockUI(){const l=document.querySelector('.nx-lock');if(l)l.remove();const c=document.querySelector('.nx-chip');if(c){c.textContent='✓ Activada';c.dataset.nx='';}}
 function activarUI(){modal(`<h2>Activar ${esc(me.n)}</h2><p>Cuando confirmamos tu pago te enviamos tu <b>código de activación</b> por WhatsApp. Pégalo aquí: puedes pegar el código solo o el mensaje completo.</p>
- <label for="nxAct" style="display:block;font-weight:600;margin-top:8px">Código de activación</label><textarea id="nxAct" placeholder="Pega aquí tu código" style="width:100%;box-sizing:border-box;min-height:80px;background:#05070a;color:#eaf4f8;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px;font:16px Inter,system-ui"></textarea>
+ <label for="nxAct" style="display:block;font-weight:600;margin-top:8px">Código de activación</label><textarea id="nxAct" placeholder="Pega aquí tu código" style="width:100%;box-sizing:border-box;min-height:80px;background:#05070a;color:#eaf4f8;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px;font:17px Inter,system-ui"></textarea>
  <div class="nx-row"><button class="nx-btn nx-pri" data-nx="actgo">Activar</button></div>
  <p class="nx-mut" style="margin-top:14px">¿Aún no pagas o no te llegó el código?</p>
  <div class="nx-row"><button class="nx-btn" data-nx="buy" data-id="${me.id}">Comprar ${esc(me.n)}</button><a class="nx-btn nx-wa" href="${esc(wa('Hola Neuroactiva Labs 👋 Ya pagué '+me.n+' y necesito mi código de activación.'))}" target="_blank" rel="noopener">Pedir mi código</a></div>`);setTimeout(()=>{const a=document.getElementById('nxAct');a&&a.focus()},50)}

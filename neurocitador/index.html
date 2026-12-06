@@ -26,7 +26,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 100% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 65%),radial-gradient(700px 500px at -15% 30%,rgba(60,70,255,.13),transparent 70%),radial-gradient(800px 600px at 50% 120%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%),var(--bg)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:780px;margin:0 auto;padding:14px max(4vw,14px) 90px}
 header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:6px 0}
 .brand{display:flex;align-items:center;gap:12px}
@@ -34,37 +34,37 @@ header{display:flex;align-items:center;gap:12px;justify-content:space-between;pa
 .mono{display:grid;place-items:center;font-weight:900;font-size:20px;color:var(--accInk);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#000))}
 h1{font-size:clamp(20px,4vw,26px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.015em}
 h2{font-size:21px;margin:24px 0 10px;line-height:1.15;letter-spacing:-.01em}
-.sub{color:var(--mute);font-size:14px;margin:2px 0 0}
-.nc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);text-align:right;line-height:1.25}
+.sub{color:var(--mute);font-size:16px;margin:2px 0 0}
+.nc{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--mute);text-align:right;line-height:1.25}
 .nc img{width:40px;height:40px;border-radius:50%}
 .plan{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-weight:700}
 nav{display:flex;gap:6px;overflow-x:auto;margin:12px -4px 6px;padding:4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent)}
 nav button{flex:none}
-button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s,background .15s}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s,background .15s}
 button:hover{background:var(--card2)}button:active{transform:scale(.97)}
 button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.on,.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 30%,transparent)}
 button.on:hover,.pri:hover{background:var(--acc)}
-.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.sm{min-height:36px;padding:0 12px;font-size:16px;border-radius:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp{justify-content:space-between}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;backdrop-filter:blur(8px)}
 .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
 .appt{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;border-left:3px solid var(--pc,var(--acc))}
 .time{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.time small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:4px;white-space:normal}
+.time small{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-top:4px;white-space:normal}
 .who{font-weight:700;font-size:17px}
-.meta{color:var(--mute);font-size:14px}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.meta{color:var(--mute);font-size:16px}
+.chip{display:inline-block;font-size:16px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
 .r0{color:var(--grn)}.r1{color:var(--amb)}.r2{color:var(--red)}
 .st-confirmada{color:var(--grn)}.st-pendiente{color:var(--amb)}.st-atendida{color:var(--acc)}.st-falta,.st-cancelada{color:var(--red)}
 .big{font-size:clamp(44px,10vw,72px);font-weight:900;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 0 40px color-mix(in srgb,var(--acc) 35%,transparent)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:14px;color:var(--mute)}
-label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
+.kpi span{font-size:16px;color:var(--mute)}
+label{display:block;font-size:16px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:17px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
 input[type=color]{padding:2px;width:56px}
 input[type=range]{accent-color:var(--acc);padding:0}
 textarea{min-height:110px}
@@ -76,7 +76,7 @@ textarea{min-height:110px}
 .days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .days button{flex:none;flex-direction:column;min-width:64px;min-height:58px;line-height:1.1;gap:2px}
 .empty{color:var(--mute);text-align:center;padding:24px 8px}
-.note{font-size:13px;color:var(--mute)}
+.note{font-size:16px;color:var(--mute)}
 .todo{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;min-height:52px;justify-content:flex-start;text-align:left;font-weight:500}
 .todo:first-of-type{border-top:0}
 .todo i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
@@ -85,7 +85,7 @@ textarea{min-height:110px}
 .wk{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;text-align:left;font-weight:500}
 .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,#000),var(--acc));border-radius:9px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.badge{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.45}
+.badge{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;opacity:.45}
 .badge.on{opacity:1;border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .badge b{display:block}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
@@ -95,7 +95,7 @@ textarea{min-height:110px}
 #modal{position:fixed;inset:0;background:rgb(0 0 0/.65);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px;backdrop-filter:blur(4px)}
 #modal.open{display:flex}
 #mbox{background:#0b1016;border:1px solid var(--line);border-radius:22px;max-width:580px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.msg{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.msg{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#05070a;padding:10px 16px;border-radius:12px;font-weight:700;z-index:12;opacity:0;transition:opacity .2s;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
 #cel{position:fixed;inset:0;z-index:11;display:none;place-items:center;pointer-events:none}
@@ -110,7 +110,7 @@ textarea{min-height:110px}
 <script>/* Enlaces de descarga de la versión gratis de cada app. Proyectos de Cloudflare Pages de Neuroactiva Labs. */window.NX_DESCARGA={"resenas": "https://neuroresenas.pages.dev/", "pedidos": "https://neuropedidos.pages.dev/", "cotizaciones": "https://neurocotizaciones.pages.dev/", "citador": "https://neurocitador.pages.dev/", "recompras": "https://neurorecompras.pages.dev/", "crm": "https://neurocrm.pages.dev/", "sixsaas": "https://sixsaas-neuroactiva.pages.dev/"};</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/logo.webp"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#05070a"></head>
 <body>
 <!-- resumen-app: contenido visible sin JavaScript (revisores, buscadores, vistas previas). La app lo oculta al cargar. -->
-<section id="resumen-app" aria-label="Qué hace Neuro Citador" style="max-width:760px;margin:0 auto;padding:24px 18px;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1>Neuro Citador</h1><p>Agenda 24/7 con reservas por WhatsApp, confirmaciones y menos faltas. Cero citas perdidas: tu agenda trabaja mientras duermes. Plantillas para barbería, uñas y belleza, clínica dental y fisioterapia.</p><h2>Qué puedes hacer</h2><ul><li><b>Agenda</b>: tus citas del día y la semana; agregas citas a mano o entran desde tu link.</li><li><b>Escudo anti-faltas</b>: recordatorios y confirmaciones por WhatsApp el día antes.</li><li><b>Lista de espera</b>: clientes que quieren un turno si se libera uno.</li><li><b>Reservas 24/7</b>: tu link y cartel con QR: el cliente elige servicio, profesional y hora.</li><li><b>Estudio de imágenes</b>: flyers y estados para promocionar tu agenda.</li><li><b>Clientes y Panel</b>: historial de clientes y resultados.</li><li><b>Mi marca y Ajustes</b>: servicios, precios, horarios y logo.</li></ul><h2>Cómo funciona</h2><ol><li>En <b>Reservas</b> la app arma tu link y tu cartel con QR a partir de tus servicios, horarios y WhatsApp. Cada negocio tiene el suyo, sin choques.</li><li>Lo pones en tu bio, estados, Google o en el mostrador. El cliente elige servicio, profesional y hora, a cualquier hora del día.</li><li>Al terminar, el cliente toca <b>Enviar por WhatsApp</b>: te llega su nombre, servicio, día y hora, y un enlace "Para aceptar".</li><li>Tocas ese enlace en tu teléfono y la cita entra sola a tu agenda con el cliente y su número. Si alguien te escribe sin usar el link, agregas la cita a mano.</li><li>El día antes, la app te deja listo el recordatorio por WhatsApp para confirmar y evitar faltas.</li></ol><h2>Planes</h2><ul><li>Versión gratis: todas las funciones por 7 días de uso, sin tarjeta.</li><li>Solo: $9.99 (pago único)</li><li>Equipo: $19.99 (pago único)</li></ul><h2>Privacidad</h2><p>Tus datos se guardan solo en este dispositivo (no hay cuenta ni servidor). Puedes hacer respaldo en archivo.</p><p>App web instalable (PWA) de Neuroactiva Labs. Para usarla, ábrela en un navegador con JavaScript activado: <a href="https://neurocitador.pages.dev/">https://neurocitador.pages.dev/</a></p><p>Ayuda y compras: <a href="https://wa.me/50764387978">WhatsApp Business +507 6438-7978</a></p></section>
+<section id="resumen-app" aria-label="Qué hace Neuro Citador" style="max-width:760px;margin:0 auto;padding:24px 18px;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1>Neuro Citador</h1><p>Agenda 24/7 con reservas por WhatsApp, confirmaciones y menos faltas. Cero citas perdidas: tu agenda trabaja mientras duermes. Plantillas para barbería, uñas y belleza, clínica dental y fisioterapia.</p><h2>Qué puedes hacer</h2><ul><li><b>Agenda</b>: tus citas del día y la semana; agregas citas a mano o entran desde tu link.</li><li><b>Escudo anti-faltas</b>: recordatorios y confirmaciones por WhatsApp el día antes.</li><li><b>Lista de espera</b>: clientes que quieren un turno si se libera uno.</li><li><b>Reservas 24/7</b>: tu link y cartel con QR: el cliente elige servicio, profesional y hora.</li><li><b>Estudio de imágenes</b>: flyers y estados para promocionar tu agenda.</li><li><b>Clientes y Panel</b>: historial de clientes y resultados.</li><li><b>Mi marca y Ajustes</b>: servicios, precios, horarios y logo.</li></ul><h2>Cómo funciona</h2><ol><li>En <b>Reservas</b> la app arma tu link y tu cartel con QR a partir de tus servicios, horarios y WhatsApp. Cada negocio tiene el suyo, sin choques.</li><li>Lo pones en tu bio, estados, Google o en el mostrador. El cliente elige servicio, profesional y hora, a cualquier hora del día.</li><li>Al terminar, el cliente toca <b>Enviar por WhatsApp</b>: te llega su nombre, servicio, día y hora, y un enlace "Para aceptar".</li><li>Tocas ese enlace en tu teléfono y la cita entra sola a tu agenda con el cliente y su número. Si alguien te escribe sin usar el link, agregas la cita a mano.</li><li>El día antes, la app te deja listo el recordatorio por WhatsApp para confirmar y evitar faltas.</li></ol><h2>Planes</h2><ul><li>Versión gratis: todas las funciones por 7 días de uso, sin tarjeta.</li><li>Solo: $9.99 (pago único)</li><li>Equipo: $19.99 (pago único)</li></ul><h2>Privacidad</h2><p>Tus datos se guardan solo en este dispositivo (no hay cuenta ni servidor). Puedes hacer respaldo en archivo.</p><p>App web instalable (PWA) de Neuroactiva Labs. Para usarla, ábrela en un navegador con JavaScript activado: <a href="https://neurocitador.pages.dev/">https://neurocitador.pages.dev/</a></p><p>Ayuda y compras: <a href="https://wa.me/50764387978">WhatsApp Business +507 6438-7978</a></p></section>
 
 <div class="wrap" id="app"></div>
 <div id="modal" role="dialog" aria-modal="true"><div id="mbox"></div></div>
@@ -2779,7 +2779,7 @@ function booking(D,sim){
   const box=`<div style="text-align:center">${logoHTML(B,'lg')}<h1 style="font-size:28px;margin-top:10px">${esc(D.b)}</h1><p class="sub">${esc(D.sl||'Reserva tu cita en 30 segundos')}</p>${D.a?`<p class="note">${esc(D.a)}</p>`:''}</div>
   <label>1. Servicio</label><div class="row">${D.s.map(x=>`<button type="button" class="sm ${st.s===x[0]?'on':''}" data-bs="${esc(x[0])}">${esc(x[1])} · ${money(x[2])} · ${x[3]} min</button>`).join('')}</div>
   ${sv&&D.p.length>1?`<label>2. ¿Con quién?</label><div class="row"><button type="button" class="sm ${st.pi<0?'on':''}" data-bp="-1">Cualquiera</button>${D.p.map((p,i)=>`<button type="button" class="sm ${st.pi===i?'on':''}" data-bp="${i}">${esc(p)}</button>`).join('')}</div>`:''}
-  ${sv?`<label>${D.p.length>1?3:2}. Día</label><div class="days">${days.map(d=>`<button type="button" class="${st.d===dkey(d)?'on':''}" data-bd="${dkey(d)}"><span style="font-size:13px">${DIAS[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('')}</div>`:''}
+  ${sv?`<label>${D.p.length>1?3:2}. Día</label><div class="days">${days.map(d=>`<button type="button" class="${st.d===dkey(d)?'on':''}" data-bd="${dkey(d)}"><span style="font-size:16px">${DIAS[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('')}</div>`:''}
   ${st.d?`<label>${D.p.length>1?4:3}. Hora</label>${slots.length?`<div class="slots">${slots.map(s=>`<button type="button" class="sm ${st.t===tkey(s.t)?'on':''}" data-bt="${tkey(s.t)}" data-bpp="${s.p}">${fHora(s.t)}</button>`).join('')}</div>`:'<p class="meta">No quedan horas este día. Prueba otro.</p>'}`:''}
   ${st.t?`<form id="bf"><div class="grid2"><div><label for="bn2">Tu nombre</label><input id="bn2" required autocomplete="name"></div><div><label for="bp2">Tu WhatsApp</label><input id="bp2" inputmode="tel" required autocomplete="tel"></div></div>
   ${(D.q||[]).map((qq,i)=>`<label for="bq${i}">${esc(qq)}</label><input id="bq${i}">`).join('')}
@@ -3091,29 +3091,29 @@ const me=APPS.find(a=>a.id===C.app)||APPS[0];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>`https://wa.me/${NXPAY.WA}?text=${encodeURIComponent(t)}`;
 
-const css=`.nx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px 8px;background:linear-gradient(90deg,rgba(0,229,255,.10),rgba(120,90,255,.10));border-bottom:1px solid rgba(0,229,255,.18);font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:#cfe9f1;position:relative;z-index:40}
+const css=`.nx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px 8px;background:linear-gradient(90deg,rgba(0,229,255,.10),rgba(120,90,255,.10));border-bottom:1px solid rgba(0,229,255,.18);font:600 15px/1.3 Inter,system-ui,sans-serif;color:#cfe9f1;position:relative;z-index:7}
 .nx-bar button{all:unset;cursor:pointer;padding:4px 9px;border-radius:99px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;min-height:20px}
 .nx-bar button:hover,.nx-bar button:focus-visible{background:rgba(0,229,255,.16);outline:none}
 .nx-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(2,4,8,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
-.nx-box{width:min(720px,100%);background:#0a1118;border:1px solid rgba(0,229,255,.22);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,229,255,.08);color:#eaf4f8;font:15px/1.55 Inter,system-ui,sans-serif;padding:20px;position:relative}
-.nx-box h2{margin:0 0 6px;font-size:21px;padding-right:38px}.nx-box h3{margin:16px 0 6px;font-size:16px}.nx-box p{margin:6px 0}
+.nx-box{width:min(720px,100%);background:#0a1118;border:1px solid rgba(0,229,255,.22);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,229,255,.08);color:#eaf4f8;font:16px/1.55 Inter,system-ui,sans-serif;padding:20px;position:relative}
+.nx-box h2{margin:0 0 6px;font-size:21px;padding-right:38px}.nx-box h3{margin:16px 0 6px;font-size:17px}.nx-box p{margin:6px 0}
 .nx-x{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:22px;line-height:1;padding:6px 10px;border-radius:10px;color:#8ea3b3}.nx-x:hover{background:rgba(255,255,255,.06);color:#fff}
-.nx-mut{color:#8ea3b3;font-size:13.5px}
+.nx-mut{color:#8ea3b3;font-size:16px}
 .nx-steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
 .nx-steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid rgba(255,255,255,.06)}
-.nx-steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,229,255,.14);color:#00e5ff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.nx-steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,229,255,.14);color:#00e5ff;font-weight:800;display:grid;place-items:center;font-size:16px}
 .nx-ok{background:rgba(61,220,132,.10);border:1px solid rgba(61,220,132,.3);border-radius:12px;padding:10px 12px;margin:10px 0}
 .nx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
 .nx-card{border:1px solid rgba(0,229,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px}
 .nx-card img{width:48px;height:48px;border-radius:50%}
-.nx-card b{font-size:15px}.nx-card .nx-mut{flex:1}
+.nx-card b{font-size:16px}.nx-card .nx-mut{flex:1}
 .nx-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.nx-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;font-weight:700;font-size:14px;min-height:40px;text-align:center}
+.nx-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid rgba(0,229,255,.35);color:#eaf6fa;font-weight:700;font-size:16px;min-height:40px;text-align:center}
 .nx-btn:hover,.nx-btn:focus-visible{background:rgba(0,229,255,.12)}
 .nx-pri{background:#00e5ff;color:#00161a;border-color:#00e5ff}.nx-pri:hover{background:#5cf0ff}
 .nx-wa{background:#25d366;color:#04210f;border-color:#25d366}
-.nx-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(0,229,255,.12);color:#7fefff}
-.nx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1b24;border:1px solid rgba(0,229,255,.3);color:#eaf6fa;padding:10px 16px;border-radius:12px;z-index:2147483001;font:600 14px Inter,system-ui,sans-serif}
+.nx-tag{display:inline-block;font-size:16px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(0,229,255,.12);color:#7fefff}
+.nx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1b24;border:1px solid rgba(0,229,255,.3);color:#eaf6fa;padding:10px 16px;border-radius:12px;z-index:2147483001;font:600 16px Inter,system-ui,sans-serif}
 @media print{.nx-bar,.nx-ov{display:none!important}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -3195,7 +3195,7 @@ async function activar(raw,silent){const r=await verify(raw);if(!r){if(!silent)t
  ls.set(LK,r.key);licensed=true;close();unlockUI();toast('¡Listo! '+me.n+' activada para siempre en este dispositivo.');return true}
 function unlockUI(){const l=document.querySelector('.nx-lock');if(l)l.remove();const c=document.querySelector('.nx-chip');if(c){c.textContent='✓ Activada';c.dataset.nx='';}}
 function activarUI(){modal(`<h2>Activar ${esc(me.n)}</h2><p>Cuando confirmamos tu pago te enviamos tu <b>código de activación</b> por WhatsApp. Pégalo aquí: puedes pegar el código solo o el mensaje completo.</p>
- <label for="nxAct" style="display:block;font-weight:600;margin-top:8px">Código de activación</label><textarea id="nxAct" placeholder="Pega aquí tu código" style="width:100%;box-sizing:border-box;min-height:80px;background:#05070a;color:#eaf4f8;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px;font:16px Inter,system-ui"></textarea>
+ <label for="nxAct" style="display:block;font-weight:600;margin-top:8px">Código de activación</label><textarea id="nxAct" placeholder="Pega aquí tu código" style="width:100%;box-sizing:border-box;min-height:80px;background:#05070a;color:#eaf4f8;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px;font:17px Inter,system-ui"></textarea>
  <div class="nx-row"><button class="nx-btn nx-pri" data-nx="actgo">Activar</button></div>
  <p class="nx-mut" style="margin-top:14px">¿Aún no pagas o no te llegó el código?</p>
  <div class="nx-row"><button class="nx-btn" data-nx="buy" data-id="${me.id}">Comprar ${esc(me.n)}</button><a class="nx-btn nx-wa" href="${esc(wa('Hola Neuroactiva Labs 👋 Ya pagué '+me.n+' y necesito mi código de activación.'))}" target="_blank" rel="noopener">Pedir mi código</a></div>`);setTimeout(()=>{const a=document.getElementById('nxAct');a&&a.focus()},50)}
