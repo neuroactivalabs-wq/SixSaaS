@@ -8,6 +8,6 @@ Hub gratuito (PWA, sin backend) de **Neuroactiva Labs**: Optimizador de perfil d
 
 Estructura: la raíz es la app estática (`index.html`, `js/`, `css/`, `sw.js`); `tests/` contiene las pruebas.
 
-Las licencias son offline (ECDSA P-256); aquí solo está la clave pública. El generador de licencias y la clave privada NO están en este repositorio.
+Las licencias son offline (ECDSA P-256) y van ligadas al ID de cada teléfono (formato NXL1, ver `js/license.js`); aquí solo está la clave pública. El generador de licencias y la clave privada NO están en este repositorio.
 
 © Neuroactiva Labs. Todos los derechos reservados.

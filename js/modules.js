@@ -1,4 +1,4 @@
-// Catálogo del ecosistema SixSaaS: 6 módulos Neuro, cada uno con 7 usos gratis y uso ilimitado con licencia.
+// Catálogo del ecosistema SixSaaS: 6 módulos Neuro, cada uno con 7 días de uso gratis y su propia licencia por teléfono.
 export const MODULES = [
   {
     id: 'resenas', nombre: 'Neuro Reseñas', sigla: 'NR', logo: 'img/resenas.webp',

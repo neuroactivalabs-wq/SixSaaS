@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { MODULES } from './modules.js';
-import { verifyLicense, ERRORES } from './license.js';
+import { verifyLicense, ERRORES, deviceId } from './license.js';
 import * as store from './store.js';
 import * as opt from './optimizer.js';
 import { CURSOS, TOTAL_LECCIONES, GRATIS_LECCIONES, GRATIS_POR_CURSO, cursoDe, leccionDe, ACCION_LECCION } from './academia.js';
@@ -22,7 +22,7 @@ const state = {
 /* ---------- Estado derivado ---------- */
 const fmt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 // SixSaaS Full se abre solo con la licencia 'sixsaas'. La Academia solo abre los cursos y los módulos Neuro no abren nada aquí.
-const isFull = () => state.licencias.some((l) => l.m !== 'academia' && (CONFIG.ANY_KEY_UNLOCKS_FULL || l.m === 'sixsaas'));
+const isFull = () => state.licencias.some((l) => l.m === 'sixsaas');
 const tieneAcademia = () => state.licencias.some((l) => l.m === 'academia');
 const tiene = (id) => state.licencias.some((l) => l.m === id);
 
@@ -80,7 +80,7 @@ async function cargar() {
   const guardadas = store.get('licencias', []);
   const validas = [];
   for (const l of guardadas) {
-    const r = await verifyLicense(l.key);
+    const r = await verifyLicense(l.key, l.m);
     if (r.ok) validas.push({ key: r.key, ...r.data });
   }
   state.licencias = validas;
@@ -135,7 +135,7 @@ function modCard(m, compact = false) {
   return `<article class="card mod">
     <div class="head">${logo}<div><h3>${esc(m.nombre)}</h3><span class="price">desde $${CONFIG.PRECIO_MODULO.toFixed(2)} <small style="color:var(--mut);font-weight:600">pago único</small></span></div></div>
     <p>${esc(m.desc)}</p>
-    <div class="meta">${accion}${activo ? '<span class="tag ok">Activo ✓</span>' : '<span class="tag">7 usos gratis</span>'}</div>
+    <div class="meta">${accion}${activo ? '<span class="tag ok">Activo ✓</span>' : '<span class="tag">7 días gratis</span>'}</div>
   </article>`;
 }
 
@@ -159,7 +159,7 @@ function vistaInicio() {
   <section class="card"><div class="row sp"><div><h3>📊 Optimizador de tu perfil de Google</h3><p class="mt">Tu puntaje de 0 a 100 y las acciones que más suman. Gratis, en 3 minutos.</p></div><a class="btn small" href="#/optimizador">Analizar mi perfil</a></div></section>
   <section class="mods-sec">
     <h2 class="sub">Herramientas Neuro para ponerlo en práctica</h2>
-    <p class="help" style="margin:4px 0 12px">Apps independientes desde $${CONFIG.PRECIO_MODULO.toFixed(2)} (pago único), con 7 usos gratis cada una. Se venden aparte de SixSaaS.</p>
+    <p class="help" style="margin:4px 0 12px">Apps independientes desde $${CONFIG.PRECIO_MODULO.toFixed(2)} (pago único), con 7 días de uso gratis cada una. Se venden aparte de SixSaaS y cada una tiene su propio código.</p>
     <div class="grid compact">${MODULES.map((m) => modCard(m, true)).join('')}</div>
     <div class="row mt"><a class="btn ghost small" href="#/comparar">Comparar Gratis vs Full</a><a class="btn ghost small" href="#/licencias">Tengo una licencia</a></div>
   </section>
@@ -307,12 +307,13 @@ function vistaOptimizador() { return state.resultado ? vistaResultado() : vistaF
 
 function vistaLicencias() {
   const lista = state.licencias.length
-    ? state.licencias.map((l) => { return `<div class="act"><h3>${esc(nombreLic(l.m))}</h3><p>Activa${l.e ? ` hasta ${esc(l.e)}` : ' de por vida'}.</p></div>`; }).join('')
+    ? state.licencias.map((l) => `<div class="act"><h3>${esc(nombreLic(l.m))}</h3><p>Activa en este teléfono.</p></div>`).join('')
     : '<p>Aún no tienes licencias activas.</p>';
   return `
   <section><h1 style="font-size:1.6rem">Licencias</h1>
-    <p class="mt">Pagas tu módulo o la Academia por PayPal o Yappy, envías el comprobante por WhatsApp y recibes un código. Pégalo aquí para activarlo. Funciona sin conexión.</p>
-    <form id="lic" class="mt"><label class="f">Tu código de licencia<textarea data-lic placeholder="SXS1.…" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
+    <p class="mt">Pagas SixSaaS Full o la Academia por PayPal o Yappy y me envías el comprobante con el ID de este teléfono. Te respondo con tu código: solo funciona en este teléfono.</p>
+    ${idCard()}
+    <form id="lic" class="mt"><label class="f">Tu código de licencia<textarea data-lic placeholder="Pega aquí el código o el mensaje completo" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
     <div class="row mt"><button class="btn" type="submit">Activar</button><a class="btn ghost" href="#/comparar">Comparar Gratis vs Full</a></div></form></section>
   <section><h2>Mis licencias</h2>${lista}
     ${isFull() ? '<p class="note mt">SixSaaS Full (Optimizador completo) está desbloqueado en este dispositivo.</p>' : ''}
@@ -341,10 +342,10 @@ function vistaAjustes() {
 
 /* ---------- Ayuda ---------- */
 const AYUDA_KB = [
-  { k: ['licencia', 'activar', 'codigo', 'clave'], r: 'Paga SixSaaS Full o la Academia por PayPal o Yappy, envía el comprobante por WhatsApp, copia el código que te enviamos (empieza con SXS1.) y pégalo en **Licencias**. SixSaaS Full se vende aparte: las apps Neuro no lo desbloquean. Los cursos de la Academia se abren con la licencia de la **Academia**.' },
+  { k: ['licencia', 'activar', 'codigo', 'clave', 'id'], r: 'Paga SixSaaS Full o la Academia por PayPal o Yappy y envía el comprobante por WhatsApp con el **ID de este teléfono** (lo ves en **Licencias**). Te respondo con tu código: lo pegas en **Licencias** y solo funciona en este teléfono. SixSaaS Full se vende aparte: las apps Neuro no lo desbloquean, y la **Academia** tiene su propia licencia.' },
   { k: ['academia', 'curso', 'cursos', 'leccion', 'lecciones', 'setter', 'closer'], r: `La **Academia** tiene ${CURSOS.length} cursos de 12 lecciones. Las primeras ${GRATIS_POR_CURSO} de cada curso son gratis; con la licencia de la Academia ($${CONFIG.PRECIO_ACADEMIA.toFixed(2)}, pago único) se abren todas. Los módulos Neuro no incluyen la Academia.` },
   { k: ['precio', 'cuesta', 'costo', 'pagar', 'comprar'], r: `SixSaaS Full cuesta **$${CONFIG.PRECIO_SIXSAAS.toFixed(2)} en pago único**, cada app Neuro **desde $${CONFIG.PRECIO_MODULO.toFixed(2)}** y la Academia **$${CONFIG.PRECIO_ACADEMIA.toFixed(2)}**. El pago es por **PayPal o Yappy** y envías el comprobante por **WhatsApp** (mira **Cómo pagar**).` },
-  { k: ['gratis', 'prueba', 'limite', 'siete', 'full', 'diferencia'], r: 'Cada app Neuro gratis incluye **7 usos** (clientes, citas, pedidos…) y con su licencia es ilimitada. Las apps Neuro y SixSaaS Full se compran por separado: ninguna desbloquea a la otra.' },
+  { k: ['gratis', 'prueba', 'limite', 'siete', 'full', 'diferencia'], r: 'Cada app Neuro trae **7 días de uso gratis** con todas sus funciones; después se activa con su propio código, ligado a tu teléfono. Las apps Neuro y SixSaaS Full se compran por separado: ninguna desbloquea a la otra.' },
   { k: ['modulo', 'modulos', 'enlazar', 'abrir', 'enlace'], r: 'Los módulos aparecen con **Abrir** cuando están publicados. Si no lo detecta, pega su dirección en **Ajustes → Mis módulos**.' },
   { k: ['datos', 'perder', 'privacidad', 'incognito'], r: 'Tus datos viven solo en tu dispositivo. Puedes usar modo incógnito o guardar en este teléfono (Ajustes).' },
   { k: ['actualizacion', 'actualizar', 'mejora', 'funcion', 'nuevo'], r: 'Las actualizaciones y módulos nuevos se pagan por **PayPal o Yappy** (mira **Cómo pagar** en Licencias) y envías el comprobante por **WhatsApp** al 6438-7978.' },
@@ -374,7 +375,14 @@ const lecHecha = (c, n) => !!state.progreso[pk(c, n)]?.hecho;
 const lecBloqueada = (l) => !l.gratis && !tieneAcademia();
 const cursoHechas = (c) => c.lecciones.filter((l) => lecHecha(c.id, l.id)).length;
 const buyAcademia = () => '#/pagar/academia';
-const nombreLic = (m) => (m === 'academia' ? 'Academia SixSaaS (4 cursos)' : (MODULES.find((x) => x.id === m)?.nombre || 'SixSaaS Full'));
+const nombreLic = (m) => (m === 'academia' ? 'Academia SixSaaS (4 cursos)' : 'SixSaaS Full');
+const waLink = (msg) => `https://wa.me/${String(CONFIG.CONTACTO_WA).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
+function idCard() {
+  const pedir = `Hola Neuro Gestión Empresarial 👋 Ya pagué en SixSaaS y necesito mi código.\nProducto: (SixSaaS Full / Academia)\nMi ID: ${deviceId()}`;
+  return `<div class="card mt" style="text-align:center"><p class="help">El ID de este teléfono</p><p data-id style="font:800 1.7rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin:.3rem 0">${esc(deviceId())}</p>
+    <div class="row mt" style="justify-content:center"><button class="btn small ghost" type="button" data-act="copiar-id">Copiar mi ID</button><a class="btn small" data-pedir href="${esc(waLink(pedir))}" target="_blank" rel="noopener">Pedir mi código por WhatsApp</a></div>
+    <p class="help mt">Si cambias de teléfono o borras los datos del navegador, tu ID cambia. Escríbeme y te doy un código nuevo sin costo.</p></div>`;
+}
 
 function bannerAcademia() {
   if (tieneAcademia()) return `<div class="card glow"><h3>🎓 Academia completa activa ✓</h3><p class="mt">Tienes acceso a los ${CURSOS.length} cursos y a las ${TOTAL_LECCIONES} lecciones.</p></div>`;
@@ -557,8 +565,9 @@ function vistaPagar(id) {
   const monto = p.precio.toFixed(2);
   const P = CONFIG.PAGO;
   const paypal = `${P.PAYPAL_URL}/${monto}USD`;
-  const msg = `Hola Neuro Gestión Empresarial 👋 Quiero la licencia de ${p.nombre} ($${monto}, pago único) de SixSaaS.\nYa pagué por: (PayPal / Yappy)\nTe envío el comprobante 👇`;
-  const wa = `https://wa.me/${String(CONFIG.CONTACTO_WA).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
+  const propio = id === 'sixsaas' || id === 'academia';
+  const msg = `Hola Neuro Gestión Empresarial 👋 Quiero la licencia de ${p.nombre} ($${monto}, pago único)${propio ? ' de SixSaaS' : ''}.\nYa pagué por: (PayPal / Yappy)${propio ? `\nMi ID: ${deviceId()}` : '\nMi ID: (el que muestra la app en Activar)'}\nTe envío el comprobante 👇`;
+  const wa = waLink(msg);
   const otros = ['academia', 'sixsaas', ...MODULES.map((m) => m.id)].filter((x) => x !== id);
   return `
   <section><a class="back" href="#/licencias">← Licencias</a><h1 style="font-size:1.6rem">Cómo pagar</h1>
@@ -569,10 +578,10 @@ function vistaPagar(id) {
     <div class="row mt">${P.YAPPY_URL ? `<a class="btn small ghost" href="${esc(P.YAPPY_URL)}" target="_blank" rel="noopener">Pagar $${monto} con Yappy</a>` : `<button class="btn small ghost" data-act="copiar-yappy">Pagar $${monto} con Yappy</button>`}</div>
     <p class="help mt">${P.YAPPY_URL ? 'Se abre Yappy para pagar.' : 'Al tocarlo se copia el Yappy de ' + esc(P.YAPPY_NOMBRE) + ': abre tu app Yappy, toca Enviar y pégalo.'}</p></section>
   <section class="card"><h3>2. Envía tu comprobante por WhatsApp</h3>
-    <p class="mt">Manda la captura del pago. Te respondemos con tu código de licencia.</p>
+    <p class="mt">${propio ? `Manda la captura del pago y el ID de este teléfono (<b>${esc(deviceId())}</b>, ya va en el mensaje).` : 'Manda la captura del pago y el ID que muestra la app en <b>Activar</b>.'} Te respondo con tu código de activación.</p>
     <div class="stack mt"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a></div></section>
-  <section class="card"><h3>3. Activa tu código</h3><p class="mt">Pega el código que te enviamos en Licencias. Funciona sin conexión.</p>
-    <div class="row mt"><a class="btn ghost" href="#/licencias">Ya tengo mi código</a></div></section>
+  <section class="card"><h3>3. Activa tu código</h3><p class="mt">${propio ? 'Pega el código que te enviamos en Licencias. Solo funciona en este teléfono y no necesita internet.' : 'Pega el código en la propia app, en <b>Activar</b>. Solo funciona en ese teléfono.'}</p>
+    ${propio ? '<div class="row mt"><a class="btn ghost" href="#/licencias">Ya tengo mi código</a></div>' : ''}</section>
   <section><p class="help">¿Quieres otro? ${otros.map((x) => `<a href="#/pagar/${x}">${esc(productoPago(x).nombre)}</a>`).join(' · ')}</p></section>`;
 }
 
@@ -668,6 +677,7 @@ app.addEventListener('click', async (e) => {
   if (a === 'asis-sug') { preguntar(el.dataset.q); return; }
   if (a === 'buscar-mod') { toast('Buscando…'); await detectar(); toast('Listo'); return; }
   if (a === 'imprimir') { window.print(); return; }
+  if (a === 'copiar-id') { copiar(deviceId()); return; }
   if (a === 'copiar-yappy') { try { await navigator.clipboard.writeText(CONFIG.PAGO.YAPPY.replace(/\D/g, '')); toast(`Yappy de ${CONFIG.PAGO.YAPPY_NOMBRE} copiado: pégalo en tu app Yappy`); } catch { toast('No se pudo copiar. Escríbenos por WhatsApp.', true); } return; }
   if (a === 'editar') { state.resultado = null; render(); }
   if (a === 'limpiar') { state.perfil = {}; persistir(); render(); toast('Respuestas borradas'); }
@@ -684,7 +694,7 @@ window.addEventListener('hashchange', render);
 (async function init() {
   if (!store.getMode()) { render(); await pedirModo(); }
   await cargar();
-  // Activación por enlace: #/licencias?key=SXS1....
+  // Activación por enlace: #/licencias?key=<código>
   const q = new URLSearchParams(location.hash.split('?')[1] || '');
   if (q.get('key')) { await activar(q.get('key')); history.replaceState(null, '', '#/licencias'); }
   render();
