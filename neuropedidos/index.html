@@ -116,7 +116,7 @@ th{font-size:16px;color:var(--mute);font-weight:600}.num{text-align:right;font-v
 <section id="resumen-app" aria-label="Qué hace Neuro Pedidos" style="max-width:760px;margin:0 auto;padding:24px 18px;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1>Neuro Pedidos</h1><p>Pedidos por WhatsApp ordenados: tienda-enlace, cobros, abonos y entregas.</p><h2>Qué puedes hacer</h2><ul><li><b>Hoy</b>: dinero por cobrar, ventas, ganancia y margen del mes, ticket promedio, pedidos atrasados, meta del mes, productos estrella, stock bajo y clientes dormidos.</li><li><b>Pedidos</b>: tablero por estado: nuevo, confirmado, en preparación, listo, en camino.</li><li><b>Agenda y ruta</b>: entregas del día ordenadas.</li><li><b>Cobros</b>: saldos pendientes y abonos, con recordatorio por WhatsApp y cobro con Yappy o tu link de pago.</li><li><b>Tienda-enlace</b>: catálogo con QR para que el cliente arme su pedido y lo envíe por WhatsApp.</li><li><b>Nuevo pedido</b>: pegas el mensaje del cliente y la app crea el pedido con cliente, saldo y entrega; o lo llenas a mano.</li><li><b>Inventario, Vender más y Cierre</b>: stock, ideas y flyers para vender, y cierre del día.</li><li><b>Mi negocio y Plan</b>: logo, link de pago y licencia.</li></ul><h2>Cómo funciona</h2><ol><li>Compartes tu <b>tienda-enlace</b> o su QR en tu WhatsApp, estados e Instagram.</li><li>Tu cliente (por ejemplo, alguien que le compra a Panadería Aurora) elige productos y toca <b>Enviar por WhatsApp</b>. Te llega un mensaje ordenado: productos, total, entrega, nombre y teléfono.</li><li>En tu WhatsApp mantienes presionado ese mensaje, tocas <b>Copiar</b> y lo pegas en <b>Nuevo pedido</b>. La app lo lee y crea el pedido con el cliente, el saldo y la entrega.</li><li>Si el cliente te escribe a su manera ("me guardas 2 panes de queso"), creas el pedido en el formulario en segundos.</li><li>Desde el tablero le avisas cada paso (recibido, listo, en camino) y cobras con tu Yappy o tu link de pago, con un toque.</li></ol><h2>Planes</h2><ul><li>Versión gratis: todas las funciones por 7 días de uso, sin tarjeta.</li><li>Pro: $9.99 (pago único)</li><li>Pro+: $19.99 (pago único)</li></ul><h2>Privacidad</h2><p>Tus datos se guardan solo en este dispositivo (no hay cuenta ni servidor). Puedes hacer respaldo en archivo.</p><p>App web instalable (PWA) de Neuroactiva Labs. Para usarla, ábrela en un navegador con JavaScript activado: <a href="https://neuropedidos.pages.dev/">https://neuropedidos.pages.dev/</a></p><p>Ayuda y compras: <a href="https://wa.me/50764387978">WhatsApp Business +507 6438-7978</a></p></section>
 
 <header>
-  <div class="top"><img class="hlogo" id="hlogo" alt=""><div><h1 id="hname">Neuro Pedidos</h1><small id="hsub">Delicias de Ana</small></div><a class="plan" href="#plan">Pro+ activo</a></div>
+  <div class="top"><img class="hlogo" id="hlogo" alt=""><div><h1 id="hname">Neuro Pedidos</h1><small id="hsub">Delicias de Ana</small></div><a class="plan" id="hplan" href="#plan">Prueba gratis</a></div>
   <nav id="nav">
     <a href="#hoy">Hoy</a><a href="#pedidos">Pedidos</a><a href="#agenda">Agenda y ruta</a><a href="#cobros">Cobros</a><a href="#tienda">Tienda-enlace</a><a href="#nuevo">Nuevo pedido</a><a href="#inventario">Inventario</a><a href="#vender">Vender más</a><a href="#cierre">Cierre</a><a href="#negocio">Mi negocio</a><a href="#plan">Plan</a>
   </nav>
@@ -184,7 +184,7 @@ const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?'hoy':d===1?'hac
 const hora=t=>new Date(t).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
 const fday=s=>new Date(fromYmd(s)).toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'});
 const payText=()=>[S.cfg.yappy&&'Yappy: '+S.cfg.yappy,S.cfg.paypal&&'Link de pago: '+S.cfg.paypal,S.cfg.banco&&'Transferencia: '+S.cfg.banco].filter(Boolean).join('\n');
-const firma=()=>S.cfg.soloMarca?'':'\n\nPedido gestionado con Neuro Pedidos';
+const firma=()=>S.cfg.soloMarca&&(!window.nxTiene||nxTiene(2))?'':'\n\nPedido gestionado con Neuro Pedidos';
 
 function clients(){
   const C={};
@@ -209,7 +209,7 @@ function stats(){
     recurrentes:act.length?act.filter(c=>c.orders.filter(o=>o.creado>now-60*DAY&&o.estado!=='Cancelado').length>=2).length/act.length:0,
     dormidos:cl.filter(c=>c.ultimo&&c.ultimo<now-30*DAY),deudores:cl.filter(c=>c.saldo>0).length,vip:cl.sort((a,b)=>b.gasto-a.gasto).slice(0,3)};
 }
-const delta=(a,b)=>{if(!b)return '';const p=Math.round((a-b)/b*100);return `<span class="delta ${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${Math.abs(p)}% vs mes anterior</span>`};
+const delta=(a,b)=>{if(!b||!(!window.nxTiene||nxTiene(2)))return '';const p=Math.round((a-b)/b*100);return `<span class="delta ${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${Math.abs(p)}% vs mes anterior</span>`};
 
 function steps(){
   const c=S.cfg,f=S.flags;
@@ -227,7 +227,7 @@ function vHoy(){
   </div>
   <div class="grid">
     <div class="card"><div class="k">Ventas del mes</div><div class="v">${m(s.ventasMes)}</div>${delta(s.ventasMes,s.ventasPrev)}<div class="note">${s.nMes} pedidos · hoy ${m(s.ventasHoy)}</div></div>
-    <div class="card"><div class="k">Ganancia del mes</div><div class="v" style="color:var(--gold)">${m(s.gananciaMes)}</div>${delta(s.gananciaMes,s.gananciaPrev)}<div class="note">Margen ${s.ventasMes?Math.round(s.gananciaMes/s.ventasMes*100):0}% según tus costos</div></div>
+    <div class="card" data-pmin="2"><div class="k">Ganancia del mes</div><div class="v" style="color:var(--gold)">${m(s.gananciaMes)}</div>${delta(s.gananciaMes,s.gananciaPrev)}<div class="note">Margen ${s.ventasMes?Math.round(s.gananciaMes/s.ventasMes*100):0}% según tus costos</div></div>
     <div class="card"><div class="k">Ticket promedio</div><div class="v">${m(s.ticket)}</div>${delta(s.ticket,s.ticketPrev)}<div class="note">Cancelación y rechazo: ${Math.round(s.cancel*100)}% · recurrentes ${Math.round(s.recurrentes*100)}%</div></div>
     <div class="card"><div class="k">Pedidos atrasados</div><div class="v" style="color:${s.atrasados.length?'var(--debt)':'inherit'}">${s.atrasados.length}</div><div class="note">${s.atrasados.map(o=>esc(o.code+' '+first(o.cliente))).join(', ')||'Ninguno pasado de la hora prometida'}</div></div>
   </div>
@@ -295,7 +295,7 @@ function vAgenda(){
   <p class="note">Cuando un día llega al cupo, la tienda-enlace deja de ofrecerlo.</p></div>
   <div class="card"><h3>Hoja de ruta de hoy</h3>${ruta.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Cliente</th><th>Dirección</th><th class="num">Cobrar</th><th></th></tr></thead><tbody>${ruta.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.cliente)}<div class="meta">${esc(o.zona)}</div></td><td>${esc(o.dir||'Sin dirección')}</td><td class="num"><b>${saldo(o)>0?m(saldo(o)):'Pagado'}</b></td><td><a class="btn sm" target="_blank" rel="noopener" href="${esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.dir||o.zona))}">Mapa</a></td></tr>`).join('')}</tbody></table></div>
   <div class="row sp" style="margin:12px 0"><span class="k">Total a cobrar en ruta</span><span class="tot">${m(ruta.reduce((a,o)=>a+saldo(o),0))}</span></div>
-  <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('',rutaTxt))}">Enviar ruta al repartidor</a><button data-act="copyt" data-t="${esc(rutaTxt)}">Copiar</button></div>`:'<div class="empty">No hay pedidos listos o en camino para entregar.</div>'}</div></div>`;
+  <div class="row"><a class="btn wa" data-pmin-off="2" target="_blank" rel="noopener" href="${esc(wa('',rutaTxt))}">Enviar ruta al repartidor</a><button data-act="copyt" data-t="${esc(rutaTxt)}">Copiar</button></div>`:'<div class="empty">No hay pedidos listos o en camino para entregar.</div>'}</div></div>`;
 }
 
 const TONOS={amable:(c,s,o)=>`Hola ${first(c.nombre)}, ¿cómo estás? Te recuerdo con cariño el saldo de ${m(s)} de tu pedido ${o.code}.${payText()?'\n\n'+payText():''}\n\n¡Gracias por tu confianza!`,
@@ -380,10 +380,10 @@ function vInventario(){
   return `<h2>Inventario y márgenes</h2><p class="lead">El stock baja solo al confirmar un pedido y vuelve si lo cancelas. Con el costo de cada producto ves cuánto ganas de verdad.</p>
   <div class="card scroll"><table><thead><tr><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Costo</th><th class="num">Margen</th><th class="num">Stock</th><th class="num">Mínimo</th><th></th></tr></thead><tbody>
   ${S.prods.map(p=>{const mg=p.precio?Math.round((p.precio-p.costo)/p.precio*100):0;return `<tr><td style="min-width:170px"><input data-pf="nombre" data-id="${p.id}" value="${esc(p.nombre)}" aria-label="Nombre"></td><td style="min-width:110px"><input data-pf="cat" data-id="${p.id}" value="${esc(p.cat||'')}" aria-label="Categoría"></td>
-  <td style="width:92px"><input data-pf="precio" data-id="${p.id}" type="number" step="0.01" min="0" value="${p.precio}" aria-label="Precio"></td><td style="width:92px"><input data-pf="costo" data-id="${p.id}" type="number" step="0.01" min="0" value="${p.costo}" aria-label="Costo"></td>
-  <td class="num"><span class="tag ${mg>=50?'ok':mg<25?'debt':'gold'}">${mg}%</span></td><td style="width:80px"><input data-pf="stock" data-id="${p.id}" type="number" min="0" value="${p.stock}" aria-label="Stock" style="${p.stock<=0?'color:var(--debt);font-weight:700':''}"></td><td style="width:76px"><input data-pf="min" data-id="${p.id}" type="number" min="0" value="${p.min}" aria-label="Mínimo"></td><td><button class="sm" data-act="delp" data-id="${p.id}" aria-label="Quitar ${esc(p.nombre)}">×</button></td></tr>`}).join('')}
+  <td style="width:92px"><input data-pf="precio" data-id="${p.id}" type="number" step="0.01" min="0" value="${p.precio}" aria-label="Precio"></td><td style="width:92px"><input data-pf="costo" data-pmin-off="2" data-id="${p.id}" type="number" step="0.01" min="0" value="${p.costo}" aria-label="Costo"></td>
+  <td class="num">${(!window.nxTiene||nxTiene(2))?`<span class="tag ${mg>=50?'ok':mg<25?'debt':'gold'}">${mg}%</span>`:'<span class="tag">🔒 Pro+</span>'}</td><td style="width:80px"><input data-pf="stock" data-id="${p.id}" type="number" min="0" value="${p.stock}" aria-label="Stock" style="${p.stock<=0?'color:var(--debt);font-weight:700':''}"></td><td style="width:76px"><input data-pf="min" data-id="${p.id}" type="number" min="0" value="${p.min}" aria-label="Mínimo"></td><td><button class="sm" data-act="delp" data-id="${p.id}" aria-label="Quitar ${esc(p.nombre)}">×</button></td></tr>`}).join('')}
   </tbody></table><div class="row" style="margin-top:10px"><button data-act="addp">Agregar producto</button><span class="note">Los productos en cero salen como "Agotado" en la tienda-enlace.</span></div></div>
-  <div class="card" style="margin-top:14px"><h3>Pedido sugerido al proveedor</h3><p class="note">Calculado con el stock, lo comprometido en pedidos nuevos y programados, y tu mínimo.</p>
+  <div class="card" data-pmin="2" style="margin-top:14px"><h3>Pedido sugerido al proveedor</h3><p class="note">Calculado con el stock, lo comprometido en pedidos nuevos y programados, y tu mínimo.</p>
   ${sug.length?`<div class="scroll"><table><thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Comprometido</th><th class="num">Pedir</th><th class="num">Costo est.</th></tr></thead><tbody>${sug.map(x=>`<tr><td>${esc(x.p.nombre)}</td><td class="num">${x.p.stock}</td><td class="num">${x.c}</td><td class="num"><b>${x.n}</b></td><td class="num">${m(x.n*x.p.costo)}</td></tr>`).join('')}</tbody></table></div>
   <div class="row" style="margin-top:10px"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(S.cfg.provWa,lista))}">Enviar a ${esc(S.cfg.provNombre||'proveedor')}</a><button data-act="copyt" data-t="${esc(lista)}">Copiar lista</button></div>`:'<div class="empty">Todo cubierto. No hace falta pedir nada.</div>'}</div>`;
 }
@@ -392,7 +392,7 @@ function vVender(){
   const s=stats();
   const promo=`${S.cfg.negocio} te consiente esta semana\n\n`+S.prods.filter(p=>p.stock>0).slice(0,4).map(p=>`- ${p.nombre}: ${m(p.precio)}`).join('\n')+`\n\nPide en un minuto: ${shareUrl()}`;
   return `<h2>Vender más</h2><p class="lead">Piezas listas con tu logo para tu estado de WhatsApp e Instagram, y mensajes para traer de vuelta a quien dejó de pedir.</p>
-  <div class="two"><div class="card"><div class="row sp"><h3 style="margin:0">Flyer del menú</h3><select id="fstyle" style="width:auto">${['Noche','Claro','Coral'].map(x=>`<option ${S.fstyle===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="two"><div class="card"><div class="row sp"><h3 style="margin:0">Flyer del menú</h3><select id="fstyle" style="width:auto">${['Noche','Claro','Coral'].map(x=>`<option ${x!=='Noche'?'data-pmin-off="2" ':''}${S.fstyle===x?'selected':''}>${x}</option>`).join('')}</select></div>
   <label for="ftitle">Título</label><input id="ftitle" value="${esc(S.ftitle||'Menú de hoy')}">
   <canvas id="fc" width="1080" height="1350" hidden></canvas><img id="fimg" class="flyer" alt="Flyer con el menú del negocio" style="margin-top:12px">
   <p class="note">Mantén presionada la imagen (o clic derecho) para guardarla. En la app instalada también se descarga con un toque.</p></div>
@@ -400,7 +400,7 @@ function vVender(){
   <div class="card" style="margin-top:14px"><h3>Reactivar clientes dormidos</h3>${s.dormidos.length?s.dormidos.map(c=>`<div class="row sp" style="margin-bottom:6px"><span>${esc(c.nombre)} <span class="note">${ago(c.ultimo)} · gastó ${m(c.gasto)}</span></span><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(wa(c.tel,`Hola ${first(c.nombre)}, hace tiempo no te vemos por ${S.cfg.negocio}. Te guardé un 10% en tu próximo pedido esta semana: ${shareUrl()}`))}">Ofrecer 10%</a></div>`).join(''):'<div class="empty">Nadie dormido. Tus clientes vuelven solos.</div>'}<p class="note">¿Quieres que te diga a quién escribir cada día? <a href="#" data-nx="flyer" data-id="recompras">Conoce Neuro Recompras</a> (se vende aparte).</p></div></div></div>`;
 }
 function drawFlyer(){
-  const c=$('#fc'),img=$('#fimg');if(!c||!img)return;const x=c.getContext('2d'),W=1080,H=1350,st=S.fstyle||'Noche';
+  const c=$('#fc'),img=$('#fimg');if(!c||!img)return;const x=c.getContext('2d'),W=1080,H=1350,st=(!window.nxTiene||nxTiene(2))?(S.fstyle||'Noche'):'Noche';
   const th={Noche:['#04060a','#0b1a24','#00e5ff','#eaf4f8','#8b9cab'],Claro:['#ffffff','#e6f7fa','#00808f','#0a1117','#53636f'],Coral:['#2a0f08','#4a1a0d','#ff8a5c','#fff3ee','#f2b9a3']}[st];
   const L=new Image();L.onload=()=>{
     const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -420,7 +420,7 @@ function cierre(){
   const now=Date.now(),hoy=S.orders.filter(o=>o.estado==='Entregado'&&sameDay(o.entregado,now));
   let cob=0;const porMedio={antes:0,contra:0,credito:0};for(const o of S.orders)for(const a of o.abonos)if(sameDay(a.fecha,now)){cob+=a.monto;porMedio[o.pago]+=a.monto}
   const s=stats();
-  return [`Cierre de caja ${new Date().toLocaleDateString('es')} - ${S.cfg.negocio}`,'',`Pedidos recibidos hoy: ${S.orders.filter(o=>sameDay(o.creado,now)).length}`,`Pedidos entregados: ${hoy.length}`,`Ventas entregadas: ${m(hoy.reduce((a,o)=>a+o.total,0))}`,`Ganancia estimada: ${m(hoy.reduce((a,o)=>a+ganancia(o),0))}`,'',`Cobrado hoy: ${m(cob)}`,`  Pagos por adelantado: ${m(porMedio.antes)}`,`  Contra entrega: ${m(porMedio.contra)}`,`  Abonos de crédito: ${m(porMedio.credito)}`,'',`Pendiente por cobrar total: ${m(s.calle)}`,`Pedidos en curso: ${s.porEstado.reduce((a,b)=>a+b[1],0)}`,`Atrasados: ${s.atrasados.length}`].join('\n')+firma();
+  return [`Cierre de caja ${new Date().toLocaleDateString('es')} - ${S.cfg.negocio}`,'',`Pedidos recibidos hoy: ${S.orders.filter(o=>sameDay(o.creado,now)).length}`,`Pedidos entregados: ${hoy.length}`,`Ventas entregadas: ${m(hoy.reduce((a,o)=>a+o.total,0))}`,...((!window.nxTiene||nxTiene(2))?[`Ganancia estimada: ${m(hoy.reduce((a,o)=>a+ganancia(o),0))}`]:[]),'',`Cobrado hoy: ${m(cob)}`,`  Pagos por adelantado: ${m(porMedio.antes)}`,`  Contra entrega: ${m(porMedio.contra)}`,`  Abonos de crédito: ${m(porMedio.credito)}`,'',`Pendiente por cobrar total: ${m(s.calle)}`,`Pedidos en curso: ${s.porEstado.reduce((a,b)=>a+b[1],0)}`,`Atrasados: ${s.atrasados.length}`].join('\n')+firma();
 }
 function vCierre(){return `<h2>Cierre del día</h2><p class="lead">El resumen para cuadrar la caja o mandárselo a tu socio, separado por forma de cobro.</p>
   <div class="two"><div class="card"><textarea id="cier" readonly style="min-height:340px">${esc(cierre())}</textarea><div class="row" style="margin-top:10px"><button class="pri" data-act="copyc">Copiar</button><a class="btn wa" target="_blank" rel="noopener" data-act="cwa" href="${esc(wa('',cierre()))}">Enviar por WhatsApp</a></div></div>
@@ -431,7 +431,7 @@ function vNegocio(){const c=S.cfg;return `<h2>Mi negocio</h2><p class="lead">Tu 
   <p class="note">Se reduce a 256 px y se guarda solo en este dispositivo.</p>
   <label for="sn">Nombre del negocio</label><input id="sn" data-cf="negocio" value="${esc(c.negocio)}">
   <label for="ss">Frase corta</label><input id="ss" data-cf="slogan" value="${esc(c.slogan)}">
-  <label class="chk" style="margin-top:12px"><input type="checkbox" id="sm" ${c.soloMarca?'checked':''}> Solo mi marca: quitar "Neuro Pedidos" de mensajes, recibos y cabecera</label>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="sm" data-pmin-off="2" ${c.soloMarca?'checked':''}> Solo mi marca: quitar "Neuro Pedidos" de mensajes, recibos y cabecera</label>
   <label for="sw">WhatsApp del negocio</label><input id="sw" data-cf="wa" value="${esc(c.wa)}" inputmode="tel">
   <div class="row"><div style="flex:1"><label for="sp">Código de país</label><input id="sp" data-cf="pais" value="${esc(c.pais)}"></div><div style="flex:1"><label for="sim">Moneda</label><select id="sim" data-cf="sim">${['$','B/.','₡','Q','S/','€'].map(x=>`<option ${x===c.sim?'selected':''}>${x}</option>`).join('')}</select></div></div>
   <label for="smeta">Meta de ventas del mes</label><input id="smeta" data-cfn="meta" type="number" min="0" value="${c.meta}">
@@ -444,14 +444,16 @@ function vNegocio(){const c=S.cfg;return `<h2>Mi negocio</h2><p class="lead">Tu 
 
 function vPlan(){
   const F=[['Tienda-enlace','10 productos','Ilimitada','Varios catálogos'],['Tablero y mensajes por estado','Básico','Completo','Con tu marca'],['Cobros, fiado y recordatorios','Abonos','Completo','Completo'],['Agenda, preventas y cupo','—','Sí','Sí'],['Hoja de ruta','—','Sí','Enviar al repartidor'],['Inventario y stock bajo','—','Sí','Sí'],['Costos, margen y ganancia','—','—','Sí'],['Pedido sugerido al proveedor','—','—','Sí'],['Flyers y promociones','—','1 estilo','3 estilos'],['Panel y comparación mensual','Ventas del día','Completo','Con mes anterior'],['Meta del mes','—','Sí','Sí'],['Solo mi marca','—','—','Sí']];
-  return `<h2>Planes de Neuro Pedidos</h2><p class="lead">La versión gratis trae todas las funciones por 7 días de uso. Así se reparte en los planes, todos de pago único y sin suscripción.</p>
-  <div class="grid" style="margin-bottom:14px"><div class="card"><div class="k">Gratis</div><div class="v">${S.cfg.sim}0</div><div class="note">7 usos para probar</div></div><div class="card"><div class="k">Pro</div><div class="v">US$9.99</div><div class="note">Lanzamiento, primeras 500 licencias. Luego US$14.99</div></div><div class="card win"><div class="k">Pro+</div><div class="v" style="color:var(--cy)">US$19.99</div><div class="note">Mejora desde Pro: US$9.99</div></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Función</th><th>Gratis</th><th>Pro</th><th>Pro+</th></tr></thead><tbody>${F.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+  return `<h2>Planes de Neuro Pedidos</h2><p class="lead">La versión gratis trae todas las funciones por 7 días de uso. Al activar, tu plan abre lo suyo: así se reparte, todo de pago único y sin suscripción.</p>
+  <div class="grid" style="margin-bottom:14px"><div class="card"><div class="k">Prueba gratis</div><div class="v">7 días</div><div class="note">Todas las funciones, sin tarjeta</div></div><div class="card"><div class="k">Pro</div><div class="v">US$9.99</div><div class="note">Lanzamiento, primeras 500 licencias. Luego US$14.99</div></div><div class="card win"><div class="k">Pro+</div><div class="v" style="color:var(--cy)">US$19.99</div><div class="note">Mejora desde Pro: US$9.99</div></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Función</th><th>Pro</th><th>Pro+</th></tr></thead><tbody>${F.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Clientes y pedidos ilimitados en Pro y Pro+. Cada app Neuro y SixSaaS se compran por separado: ninguna licencia desbloquea otra. <a href="#" data-nx="flyer" data-id="pedidos">Comprar Neuro Pedidos</a></p>`;
 }
 
 const VIEWS={hoy:vHoy,pedidos:vPedidos,agenda:vAgenda,cobros:vCobros,tienda:vTienda,nuevo:vNuevo,inventario:vInventario,vender:vVender,cierre:vCierre,negocio:vNegocio,plan:vPlan};
+addEventListener('nx-plan',()=>render());
 function render(){
+  {const hp=document.getElementById('hplan'),rk=window.nxRank?nxRank():99;if(hp)hp.textContent=rk>=99?'Prueba gratis':rk>=2?'Pro+ activo':'Pro activo'}
   const h=(location.hash||'#hoy').slice(1),v=VIEWS[h]?h:'hoy',y=scrollY;
   $('#app').innerHTML=VIEWS[v]()+`<p class="note" style="margin-top:28px">Datos de ejemplo de un negocio ficticio hasta que cargues los tuyos.${S.cfg.soloMarca?'':' Neuro Pedidos, de Neuroactiva Labs.'}</p>`;
   $('#hlogo').src=logo();$('#hname').textContent=S.cfg.soloMarca?S.cfg.negocio:'Neuro Pedidos';$('#hsub').textContent=S.cfg.soloMarca?(S.cfg.slogan||''):S.cfg.negocio;
@@ -734,10 +736,10 @@ const usedDays=()=>{try{return JSON.parse(ls.get(UK)||'[]')}catch(e){return []}}
 function markUse(){const d=new Date().toISOString().slice(0,10),u=usedDays();if(!u.includes(d)){u.push(d);ls.set(UK,JSON.stringify(u))}return u.length}
 let licensed=false,planNom='';
 async function activar(raw,silent){const r=await NXLic.verificar(me.id,misPlanes(),raw);if(!r){if(!silent)toast('Ese código no es válido para '+me.n+' en este teléfono. Revisa que esté completo y que lo pediste con el ID '+NXLic.idFmt()+'.');return false}
- ls.set(LK,JSON.stringify({c:r.codigo,p:r.plan}));licensed=true;planNom=r.nombre;window.NX_PLAN=r.plan;close();unlockUI(r.nombre);toast('¡Listo! '+me.n+' '+r.nombre+' quedó activada en este teléfono.');return true}
-function unlockUI(plan){const l=document.querySelector('.nx-lock');if(l)l.remove();const c=document.querySelector('.nx-chip');if(c){c.textContent='✓ '+(plan?'Plan '+plan:'Activada');c.dataset.nx='';}}
+ ls.set(LK,JSON.stringify({c:r.codigo,p:r.plan}));licensed=true;planNom=r.nombre;window.NX_PLAN=r.plan;provPlan=r.plan;close();unlockUI(r.nombre);nxPlanSet();toast('¡Listo! '+me.n+' '+r.nombre+' quedó activada en este teléfono.');return true}
+function unlockUI(plan){const l=document.querySelector('.nx-lock');if(l)l.remove();const c=document.querySelector('.nx-chip');if(c){c.textContent='✓ '+(plan?'Plan '+plan:'Activada');c.dataset.nx=(licensed&&rank()<misPlanes().length)?'act':'';}}
 function idHTML(){return `<div style="margin:12px 0;padding:12px;border:1px dashed rgba(0,229,255,.45);border-radius:12px;text-align:center"><div class="nx-mut">El ID de este teléfono</div><div style="font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#7fefff">${NXLic.idFmt()}</div><div class="nx-row" style="justify-content:center"><button class="nx-btn" data-nx="cpid">Copiar mi ID</button></div></div>`}
-function activarUI(){modal(`<h2>Activar ${esc(me.n)}</h2><p>Tu código funciona solo en este teléfono. Manda tu comprobante y tu ID por WhatsApp y te respondo con tu código.</p>${idHTML()}
+function activarUI(){modal(`<h2>${licensed?'Subir de plan en '+esc(me.n):'Activar '+esc(me.n)}</h2><p>${licensed?'Tienes el plan <b>'+esc(planNom)+'</b>. Para subir, pide el código del plan nuevo con tu ID y pégalo aquí. ':''}Tu código funciona solo en este teléfono. Manda tu comprobante y tu ID por WhatsApp y te respondo con tu código.</p>${idHTML()}
  <div class="nx-row"><a class="nx-btn nx-wa" href="${esc(pideCodigo())}" target="_blank" rel="noopener">Pedir mi código por WhatsApp</a><button class="nx-btn" data-nx="buy" data-id="${me.id}">Comprar ${esc(me.n)}</button></div>
  <label for="nxAct" style="display:block;font-weight:600;margin-top:14px">Pega aquí tu código</label><textarea id="nxAct" placeholder="Puedes pegar el código solo o el mensaje completo" style="width:100%;box-sizing:border-box;min-height:80px;background:#05070a;color:#eaf4f8;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px;font:16px Inter,system-ui"></textarea>
  <div class="nx-row"><button class="nx-btn nx-pri" data-nx="actgo">Activar</button></div>
@@ -749,13 +751,52 @@ function lockScreen(){if(document.querySelector('.nx-lock'))return;const o=docum
 async function freeInit(){
  const m=(location.hash||'').match(/activar=([0-9A-Za-z\-]+)/)||(location.search||'').match(/activar=([0-9A-Za-z\-]+)/);
  if(m){await activar(m[1]);try{history.replaceState(null,'',location.pathname)}catch(e){}}
- if(!licensed){try{const g=JSON.parse(ls.get(LK)||'null');if(g&&g.c){const r=await NXLic.verificar(me.id,misPlanes(),g.c);if(r){licensed=true;planNom=r.nombre;window.NX_PLAN=r.plan}}}catch(e){}}
+ if(!licensed){try{const g=JSON.parse(ls.get(LK)||'null');if(g&&g.c){const r=await NXLic.verificar(me.id,misPlanes(),g.c);if(r){licensed=true;planNom=r.nombre;window.NX_PLAN=r.plan}else provPlan=null}else provPlan=null}catch(e){provPlan=null}}
+ nxPlanSet();
  const chip=document.querySelector('.nx-chip');
  if(licensed){unlockUI(planNom);return}
  const n=markUse(),left=Math.max(0,FREE_DAYS-n+1);
  if(chip)chip.textContent=left>0?`Gratis: ${left} de ${FREE_DAYS} días de uso`:'Prueba terminada';
  if(n>FREE_DAYS)lockScreen();
 }
+/* ---- Planes: cada plan abre solo lo suyo. En la prueba gratis se ve todo. ----
+   Marcas en el HTML de la app:
+     data-pmin="N"      tarjeta o bloque del plan N: se tapa con candado
+     data-pcard="N"     etiqueta de plan dentro de una .card: tapa esa tarjeta
+     data-pmin-off="N"  botón, enlace, campo u opción del plan N: queda apagado
+     data-pmin-tag="N"  enlace de menú: muestra 🔒
+   La app también puede preguntar nxTiene(N) para lo que arma con código. */
+let provPlan=null;try{const g0=JSON.parse(ls.get(LK)||'null');if(g0&&g0.p)provPlan=g0.p}catch(e){}
+function rank(){const p=licensed?window.NX_PLAN:provPlan;if(!p)return 99;const i=misPlanes().findIndex(x=>x[0]===p);return i<0?1:i+1}
+const nomPlan=n=>(misPlanes()[n-1]||[])[1]||'superior';
+const precioPlan=n=>+(((me.t||[])[n-1]||[])[1]||0);
+window.nxTiene=n=>rank()>=n;window.nxRank=rank;
+(function(){const st=document.createElement('style');st.textContent=`.nx-gated{position:relative!important;min-height:150px}
+.nx-gated>:not(.nx-gate){opacity:.22;filter:blur(2px) grayscale(.6);pointer-events:none!important;user-select:none}
+.nx-gate{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:26px 14px;text-align:center;border-radius:inherit;background:rgba(5,7,10,.40);color:#eaf4f8;font:600 15px/1.4 Inter,system-ui,sans-serif}
+.nx-gate b{font-size:17px}.nx-gate span{opacity:.85;font-weight:500;max-width:340px}
+.nx-off{opacity:.45!important;cursor:not-allowed!important}.nx-tagl::after{content:" 🔒"}`;document.head.appendChild(st)})();
+function gate(){if(!document.body)return;const r=rank();
+ document.querySelectorAll('[data-pcard]').forEach(b=>{const c=b.closest('.card');if(c&&!c.hasAttribute('data-pmin'))c.setAttribute('data-pmin',b.dataset.pcard)});
+ document.querySelectorAll('[data-pmin]').forEach(el=>{const n=+el.getAttribute('data-pmin'),lk=r<n,on=el.classList.contains('nx-gated');
+  if(lk){if(!on){el.classList.add('nx-gated');const g=document.createElement('div');g.className='nx-gate';
+    g.innerHTML='<b>🔒 Plan '+esc(nomPlan(n))+'</b><span>'+(licensed?'Tu plan '+esc(planNom)+' no incluye esto.':'Disponible en el plan '+esc(nomPlan(n))+'.')+'</span><button class="nx-btn nx-pri" data-nx="up" data-up="'+n+'">Ver cómo subir de plan</button>';el.appendChild(g)}
+   for(const c of el.children)if(!c.classList.contains('nx-gate'))c.inert=true}
+  else if(on){el.classList.remove('nx-gated');for(const c of [...el.children]){if(c.classList.contains('nx-gate'))c.remove();else c.inert=false}}});
+ document.querySelectorAll('[data-pmin-off]').forEach(el=>{const n=+el.getAttribute('data-pmin-off'),lk=r<n;
+  if(el.tagName==='OPTION'){if(lk){el.disabled=true;if(el.dataset.nxt===undefined){el.dataset.nxt=el.textContent;el.textContent+=' 🔒 '+nomPlan(n)}}else if(el.dataset.nxt!==undefined){el.disabled=false;el.textContent=el.dataset.nxt;delete el.dataset.nxt}return}
+  el.classList.toggle('nx-off',lk);el.setAttribute('aria-disabled',lk?'true':'false');
+  if((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')el.readOnly=lk;
+  if(lk)el.title='Disponible en el plan '+nomPlan(n);else if(el.title.indexOf('Disponible en el plan')===0)el.title=''});
+ document.querySelectorAll('[data-pmin-tag]').forEach(el=>el.classList.toggle('nx-tagl',r<+el.getAttribute('data-pmin-tag')));}
+let gq=0;const gateSoon=()=>{if(gq)return;gq=requestAnimationFrame(()=>{gq=0;gate()})};
+new MutationObserver(gateSoon).observe(document.body,{childList:true,subtree:true});gate();
+function nxPlanSet(){gate();try{dispatchEvent(new CustomEvent('nx-plan',{detail:window.NX_PLAN||null}))}catch(e){}}
+function upUI(n){const nm=nomPlan(n),pr=precioPlan(n),cur=licensed?precioPlan(rank()):0,dif=Math.max(0,pr-cur);
+ modal(`<h2>🔒 Esto es del plan ${esc(nm)}</h2><p>${licensed?'Tu plan actual es <b>'+esc(planNom)+'</b>. ':''}Esta función viene en <b>${esc(me.n)} ${esc(nm)}</b>${pr?(licensed&&cur?' y pagas solo la diferencia: <b>US$'+dif.toFixed(2)+'</b>':' por <b>US$'+pr.toFixed(2)+'</b>, pago único'):''}. Manda tu comprobante y tu ID por WhatsApp y te paso el código del plan nuevo. Tus datos se quedan como están.</p>${idHTML()}
+ <div class="nx-row"><a class="nx-btn nx-wa" href="${esc(wa('Hola Neuroactiva Labs 👋 Quiero subir '+me.n+' al plan '+nm+'.'+(licensed?'\nTengo el plan: '+planNom:'')+'\nMi ID: '+NXLic.idFmt()))}" target="_blank" rel="noopener">Pedir plan ${esc(nm)} por WhatsApp</a><button class="nx-btn" data-nx="act">Ya pagué: pegar código</button></div>`)}
+window.addEventListener('click',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-pmin-off]');if(!o)return;const n=+o.getAttribute('data-pmin-off');if(rank()>=n)return;e.preventDefault();e.stopImmediatePropagation();upUI(n)},true);
+window.addEventListener('keydown',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-pmin-off]');if(!o||rank()>=+o.getAttribute('data-pmin-off'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();upUI(+o.getAttribute('data-pmin-off'))}},true);
 /* Instalar como app */
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=document.querySelector('[data-nx=inst]');if(b)b.hidden=false});
@@ -766,6 +807,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nx]');if(!
  if(k==='act')activarUI();else if(k==='actgo'){const v=(document.getElementById('nxAct')||{}).value||'';v.trim()?activar(v):toast('Pega tu código de activación')}
  else if(k==='cpid'){const t=NXLic.idFmt();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('ID copiado: '+t),()=>toast('Tu ID: '+t))}
  else if(k==='inst')instalar();
+ else if(k==='up')upUI(+b.dataset.up||2);
 },true);
 
 const bar=document.createElement('div');bar.className='nx-bar';bar.innerHTML=(C.free?`<button class="nx-chip" data-nx="act">Versión gratis</button><button data-nx="inst">⬇ Instalar</button>`:'')+`<button data-nx="flujo">¿Cómo llegan mis clientes?</button><button data-nx="bk">Respaldo</button><button data-nx="apps">✦ Más apps</button>`;
