@@ -16,13 +16,10 @@ export const CONFIG = {
   // no lo desbloquean, y la licencia 'academia' solo abre los cursos.
   ANY_KEY_UNLOCKS_FULL: false, // fijo: cada licencia abre solo su producto (ver js/license.js)
 
-  // Cómo se paga una licencia: PayPal o Yappy, y el comprobante se envía por WhatsApp.
-  // SixSaaS no procesa pagos: estos datos solo se muestran en la pantalla "Cómo pagar" (#/pagar).
+  // Cómo se paga una licencia: con tarjeta en la página de pago de Neuroactiva Labs (Gumroad).
+  // Al pagar, esa página entrega el código al momento. SixSaaS no procesa pagos.
   PAGO: {
-    PAYPAL_URL: 'https://paypal.me/jesusbarrios06', // se le agrega el monto, p. ej. /4.99USD
-    YAPPY: '67684866',          // no se muestra en pantalla: el botón lo copia para pegarlo en Yappy
-    YAPPY_NOMBRE: 'Jesus Barrios',
-    YAPPY_URL: '',              // si tienes enlace de cobro de Yappy, ponlo aquí y el botón lo abre
+    COMPRAR_URL: 'https://neuroactiva.pages.dev/comprar/', // + ?app=...&plan=...&id=...
   },
 
   // Dirección donde se busca cada módulo automáticamente (nombre de proyecto en Cloudflare Pages).

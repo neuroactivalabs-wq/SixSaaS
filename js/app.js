@@ -311,7 +311,7 @@ function vistaLicencias() {
     : '<p>Aún no tienes licencias activas.</p>';
   return `
   <section><h1 style="font-size:1.6rem">Licencias</h1>
-    <p class="mt">Pagas SixSaaS Full o la Academia por PayPal o Yappy y me envías el comprobante con el ID de este teléfono. Te respondo con tu código: solo funciona en este teléfono.</p>
+    <p class="mt">Compras SixSaaS Full o la Academia con tarjeta y la página de pago te da tu código al momento. Solo funciona en este teléfono.</p>
     ${idCard()}
     <form id="lic" class="mt"><label class="f">Tu código de licencia<textarea data-lic placeholder="Pega aquí el código o el mensaje completo" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
     <div class="row mt"><button class="btn" type="submit">Activar</button><a class="btn ghost" href="#/comparar">Comparar Gratis vs Full</a></div></form></section>
@@ -342,13 +342,13 @@ function vistaAjustes() {
 
 /* ---------- Ayuda ---------- */
 const AYUDA_KB = [
-  { k: ['licencia', 'activar', 'codigo', 'clave', 'id'], r: 'Paga SixSaaS Full o la Academia por PayPal o Yappy y envía el comprobante por WhatsApp con el **ID de este teléfono** (lo ves en **Licencias**). Te respondo con tu código: lo pegas en **Licencias** y solo funciona en este teléfono. SixSaaS Full se vende aparte: las apps Neuro no lo desbloquean, y la **Academia** tiene su propia licencia.' },
+  { k: ['licencia', 'activar', 'codigo', 'clave', 'id'], r: 'Compra SixSaaS Full o la Academia con tarjeta en **Cómo pagar**: la página de pago te da tu código al momento, ligado al **ID de este teléfono** (lo ves en **Licencias**). Luego lo pegas en **Licencias** y solo funciona en este teléfono. SixSaaS Full se vende aparte: las apps Neuro no lo desbloquean, y la **Academia** tiene su propia licencia.' },
   { k: ['academia', 'curso', 'cursos', 'leccion', 'lecciones', 'setter', 'closer'], r: `La **Academia** tiene ${CURSOS.length} cursos de 12 lecciones. Las primeras ${GRATIS_POR_CURSO} de cada curso son gratis; con la licencia de la Academia ($${CONFIG.PRECIO_ACADEMIA.toFixed(2)}, pago único) se abren todas. Los módulos Neuro no incluyen la Academia.` },
-  { k: ['precio', 'cuesta', 'costo', 'pagar', 'comprar'], r: `SixSaaS Full cuesta **$${CONFIG.PRECIO_SIXSAAS.toFixed(2)} en pago único**, cada app Neuro **desde $${CONFIG.PRECIO_MODULO.toFixed(2)}** y la Academia **$${CONFIG.PRECIO_ACADEMIA.toFixed(2)}**. El pago es por **PayPal o Yappy** y envías el comprobante por **WhatsApp** (mira **Cómo pagar**).` },
+  { k: ['precio', 'cuesta', 'costo', 'pagar', 'comprar'], r: `SixSaaS Full cuesta **$${CONFIG.PRECIO_SIXSAAS.toFixed(2)} en pago único**, cada app Neuro **desde $${CONFIG.PRECIO_MODULO.toFixed(2)}** y la Academia **$${CONFIG.PRECIO_ACADEMIA.toFixed(2)}**. El pago es con **tarjeta** y recibes tu código al momento (mira **Cómo pagar**).` },
   { k: ['gratis', 'prueba', 'limite', 'siete', 'full', 'diferencia'], r: 'Cada app Neuro trae **7 días de uso gratis** con todas sus funciones; después se activa con su propio código, ligado a tu teléfono. Las apps Neuro y SixSaaS Full se compran por separado: ninguna desbloquea a la otra.' },
   { k: ['modulo', 'modulos', 'enlazar', 'abrir', 'enlace'], r: 'Los módulos aparecen con **Abrir** cuando están publicados. Si no lo detecta, pega su dirección en **Ajustes → Mis módulos**.' },
   { k: ['datos', 'perder', 'privacidad', 'incognito'], r: 'Tus datos viven solo en tu dispositivo. Puedes usar modo incógnito o guardar en este teléfono (Ajustes).' },
-  { k: ['actualizacion', 'actualizar', 'mejora', 'funcion', 'nuevo'], r: 'Las actualizaciones y módulos nuevos se pagan por **PayPal o Yappy** (mira **Cómo pagar** en Licencias) y envías el comprobante por **WhatsApp** al 6438-7978.' },
+  { k: ['actualizacion', 'actualizar', 'mejora', 'funcion', 'nuevo'], r: 'Las actualizaciones y módulos nuevos se pagan con **tarjeta** (mira **Cómo pagar** en Licencias). Si tienes dudas, escríbenos por **WhatsApp** al 6438-7978.' },
   { k: ['optimizador', 'google', 'perfil', 'gemini'], r: 'El **Optimizador** analiza tu perfil de Google y te da acciones por impacto. La **Academia** te enseña a ejecutarlas y a conversar, cerrar y fidelizar clientes.' },
 ];
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -360,7 +360,7 @@ function vistaAyuda() {
     <div class="tabsbar mt">${['¿Cómo activo mi licencia?', '¿Qué incluye la versión gratis?', '¿Cuánto cuesta?', '¿Cómo enlazo mis módulos?'].map((s) => `<button type="button" class="pill" data-act="asis-sug" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
     <form id="asis" class="mt"><div class="row"><input type="text" name="q" placeholder="Escribe tu pregunta…" autocomplete="off" style="flex:1;min-width:0"><button class="btn" type="submit">Preguntar</button></div></form></section>
   <section class="card"><h3>Habla con Neuro Gestión Empresarial</h3><p class="mt">¿Prefieres una persona? Escríbenos por WhatsApp.</p><div class="stack mt">${temas.map(([t, n]) => `<a class="btn ghost" href="${esc(contactoLink(n))}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></section>
-  <section class="card"><h3>Pedir actualizaciones</h3><p class="mt">Las actualizaciones y los módulos nuevos se pagan por PayPal o Yappy, y envías el comprobante por WhatsApp.</p><div class="row mt"><a class="btn" href="#/pagar/sixsaas">Cómo pagar</a></div></section>`;
+  <section class="card"><h3>Pedir actualizaciones</h3><p class="mt">Las actualizaciones y los módulos nuevos se pagan con tarjeta, y recibes tu código al momento.</p><div class="row mt"><a class="btn" href="#/pagar/sixsaas">Cómo pagar</a></div></section>`;
 }
 function preguntar(q) {
   const t = new Set(norm(q).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean)); const nq = norm(q);
@@ -547,41 +547,36 @@ function vistaComparar() {
     <div class="grid mt">${BENEFICIOS.map(([i, t, d]) => `<article class="card"><h3>${i} ${esc(t)}</h3><p class="mt">${esc(d)}</p></article>`).join('')}</div></section>
   <section class="card glow"><h3>Activa SixSaaS Full</h3>
     <div class="mods mt">${MODULES.map((m) => `<img src="${m.logo}" alt="${esc(m.nombre)}" width="56" height="56" loading="lazy">`).join('')}</div>
-    <p class="mt">SixSaaS Full cuesta $${CONFIG.PRECIO_SIXSAAS.toFixed(2)}, pago único, y desbloquea todo lo de la columna Full. Pagas por PayPal o Yappy y envías el comprobante por WhatsApp. Las apps Neuro de arriba se venden por separado y no incluyen SixSaaS Full.</p>
+    <p class="mt">SixSaaS Full cuesta $${CONFIG.PRECIO_SIXSAAS.toFixed(2)}, pago único, y desbloquea todo lo de la columna Full. Pagas con tarjeta y recibes tu código al momento. Las apps Neuro de arriba se venden por separado y no incluyen SixSaaS Full.</p>
     <div class="row mt"><a class="btn" href="#/pagar/sixsaas">Cómo pagar</a><a class="btn ghost" href="#/licencias">Ya tengo mi código</a><button class="btn ghost" data-act="imprimir">Imprimir / guardar PDF</button></div>
     <p class="help mt">SixSaaS no está afiliado a Google. Gemini y Google Business Profile son marcas de Google LLC.</p></section>`;
 }
 
 
-/* ---------- Cómo pagar (PayPal / Yappy + comprobante por WhatsApp) ---------- */
+/* ---------- Cómo pagar (con tarjeta en la página de pago de Neuroactiva Labs) ---------- */
 function productoPago(id) {
-  if (id === 'academia') return { nombre: 'Academia SixSaaS (4 cursos)', precio: CONFIG.PRECIO_ACADEMIA };
+  if (id === 'academia') return { nombre: 'Academia SixSaaS (4 cursos)', precio: CONFIG.PRECIO_ACADEMIA, plan: 'completa' };
   const m = MODULES.find((x) => x.id === id);
-  if (m) return { nombre: `${m.nombre} (plan base)`, precio: CONFIG.PRECIO_MODULO };
-  return { nombre: 'SixSaaS Full (Optimizador completo)', precio: CONFIG.PRECIO_SIXSAAS };
+  if (m) return { nombre: m.nombre, precio: CONFIG.PRECIO_MODULO, desde: true };
+  return { nombre: 'SixSaaS Full (Optimizador completo)', precio: CONFIG.PRECIO_SIXSAAS, plan: 'full' };
 }
 function vistaPagar(id) {
+  if (id !== 'academia' && !MODULES.some((x) => x.id === id)) id = 'sixsaas';
   const p = productoPago(id);
   const monto = p.precio.toFixed(2);
-  const P = CONFIG.PAGO;
-  const paypal = `${P.PAYPAL_URL}/${monto}USD`;
   const propio = id === 'sixsaas' || id === 'academia';
-  const msg = `Hola Neuro Gestión Empresarial 👋 Quiero la licencia de ${p.nombre} ($${monto}, pago único)${propio ? ' de SixSaaS' : ''}.\nYa pagué por: (PayPal / Yappy)${propio ? `\nMi ID: ${deviceId()}` : '\nMi ID: (el que muestra la app en Activar)'}\nTe envío el comprobante 👇`;
-  const wa = waLink(msg);
+  const url = `${CONFIG.PAGO.COMPRAR_URL}?app=${id}${p.plan ? `&plan=${p.plan}` : ''}${propio ? `&id=${encodeURIComponent(deviceId())}` : ''}`;
+  const wa = waLink(`Hola Neuro Gestión Empresarial 👋 Tengo una pregunta sobre ${p.nombre}.`);
   const otros = ['academia', 'sixsaas', ...MODULES.map((m) => m.id)].filter((x) => x !== id);
   return `
   <section><a class="back" href="#/licencias">← Licencias</a><h1 style="font-size:1.6rem">Cómo pagar</h1>
-    <p class="mt">${esc(p.nombre)} · <b>$${monto}</b> pago único, sin suscripción.</p></section>
-  <section class="card glow"><h3>1. Paga por PayPal o Yappy</h3>
-    <div class="stack mt"><a class="btn" href="${esc(paypal)}" target="_blank" rel="noopener">Pagar $${monto} con PayPal</a></div>
-    <p class="mt"><b>Yappy</b> a nombre de ${esc(P.YAPPY_NOMBRE)}</p>
-    <div class="row mt">${P.YAPPY_URL ? `<a class="btn small ghost" href="${esc(P.YAPPY_URL)}" target="_blank" rel="noopener">Pagar $${monto} con Yappy</a>` : `<button class="btn small ghost" data-act="copiar-yappy">Pagar $${monto} con Yappy</button>`}</div>
-    <p class="help mt">${P.YAPPY_URL ? 'Se abre Yappy para pagar.' : 'Al tocarlo se copia el Yappy de ' + esc(P.YAPPY_NOMBRE) + ': abre tu app Yappy, toca Enviar y pégalo.'}</p></section>
-  <section class="card"><h3>2. Envía tu comprobante por WhatsApp</h3>
-    <p class="mt">${propio ? `Manda la captura del pago y el ID de este teléfono (<b>${esc(deviceId())}</b>, ya va en el mensaje).` : 'Manda la captura del pago y el ID que muestra la app en <b>Activar</b>.'} Te respondo con tu código de activación.</p>
-    <div class="stack mt"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a></div></section>
-  <section class="card"><h3>3. Activa tu código</h3><p class="mt">${propio ? 'Pega el código que te enviamos en Licencias. Solo funciona en este teléfono y no necesita internet.' : 'Pega el código en la propia app, en <b>Activar</b>. Solo funciona en ese teléfono.'}</p>
-    ${propio ? '<div class="row mt"><a class="btn ghost" href="#/licencias">Ya tengo mi código</a></div>' : ''}</section>
+    <p class="mt">${esc(p.nombre)} · <b>${p.desde ? 'desde ' : ''}$${monto}</b> pago único, sin suscripción.</p></section>
+  <section class="card glow"><h3>1. Paga con tarjeta</h3>
+    <p class="mt">Se abre la página de pago de Neuroactiva Labs${propio ? ` con el ID de este teléfono (<b>${esc(deviceId())}</b>) ya puesto` : '. Ten a mano el ID que muestra la app en <b>Activar</b>'}.</p>
+    <div class="stack mt"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${p.desde ? 'Ver planes y pagar' : `Pagar $${monto} con tarjeta`}</a></div></section>
+  <section class="card"><h3>2. Activa tu código</h3><p class="mt">Al pagar, esa página te muestra tu código de activación. ${propio ? 'Pégalo en Licencias. Solo funciona en este teléfono y no necesita internet.' : 'Pégalo en la propia app, en <b>Activar</b>. Solo funciona en ese teléfono.'}</p>
+    ${propio ? '<div class="row mt"><a class="btn ghost" href="#/licencias">Ya tengo mi código</a></div>' : ''}
+    <div class="row mt"><a class="btn small ghost" href="${esc(wa)}" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a></div></section>
   <section><p class="help">¿Quieres otro? ${otros.map((x) => `<a href="#/pagar/${x}">${esc(productoPago(x).nombre)}</a>`).join(' · ')}</p></section>`;
 }
 
@@ -678,7 +673,6 @@ app.addEventListener('click', async (e) => {
   if (a === 'buscar-mod') { toast('Buscando…'); await detectar(); toast('Listo'); return; }
   if (a === 'imprimir') { window.print(); return; }
   if (a === 'copiar-id') { copiar(deviceId()); return; }
-  if (a === 'copiar-yappy') { try { await navigator.clipboard.writeText(CONFIG.PAGO.YAPPY.replace(/\D/g, '')); toast(`Yappy de ${CONFIG.PAGO.YAPPY_NOMBRE} copiado: pégalo en tu app Yappy`); } catch { toast('No se pudo copiar. Escríbenos por WhatsApp.', true); } return; }
   if (a === 'editar') { state.resultado = null; render(); }
   if (a === 'limpiar') { state.perfil = {}; persistir(); render(); toast('Respuestas borradas'); }
   if (a === 'modo-guardar') { store.setMode('guardar'); persistir(); toast('Se guardará en este dispositivo'); render(); }
